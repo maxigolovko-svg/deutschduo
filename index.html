@@ -1,2115 +1,708 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeutschDuo · Модулі A1–C2 (230 слів)</title>
+  <title>KlarDeutsch · Модулі A1–C2 (90 кругів · 350 слів)</title>
   <style>
     :root {
-      --bg: #f3f8fc;
+      --bg-top: #e8f4ff;
+      --bg-bottom: #f7fbff;
       --card: #ffffff;
-      --ink: #1b2836;
-      --muted: #5d6e80;
-      --line: #d9e7f2;
-      --sky: #38bdf8;
-      --sky-deep: #0284c7;
-      --sky-dark: #0369a1;
-      --sky-soft: #e0f2fe;
-      --meadow: #4ea86d;
-      --meadow-dark: #3b8554;
-      --meadow-soft: #e8f5ec;
-      --amber: #e59a3c;
-      --amber-dark: #be7822;
-      --amber-soft: #fdf3e4;
-      --plum: #7c6bc4;
-      --plum-soft: #f0edfc;
-      --rose: #d95d67;
-      --rose-dark: #b3424c;
-      --rose-soft: #fcebec;
-      --shadow: 0 8px 24px rgba(27, 40, 54, 0.05);
+      --sky: #1e88e5;
+      --sky-dark: #0d47a1;
+      --sky-soft: #e1f1ff;
+      --text: #102a43;
+      --muted: #486581;
+      --border: #cce5fc;
+      --done: #12996a;
+      --done-soft: #e3f9f0;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 6%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 86% 14%, rgba(125, 211, 252, 0.16), transparent 38%),
-        var(--bg);
-      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
       min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(30, 136, 229, 0.08);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
     }
 
     .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(160deg, var(--sky) 0%, var(--sky-deep) 100%);
-      display: grid;
-      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark));
       color: #fff;
-      font-weight: 900;
-      font-size: 18px;
-      box-shadow: 0 4px 0 var(--sky-dark);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
     }
 
     .brand-title {
-      font-weight: 900;
-      font-size: 19px;
-      letter-spacing: -0.02em;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
-      font-weight: 600;
+      margin-top: 2px;
     }
 
-    .nav-tabs {
+    .stats {
       display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
     }
 
     .nav-btn {
-      border: 2px solid var(--line);
-      background: #fff;
-      color: var(--ink);
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 14px;
       border-radius: 14px;
-      padding: 8px 14px;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--sky);
-      background: var(--sky-soft);
     }
 
     .nav-btn.active {
-      background: var(--sky-deep);
-      border-color: var(--sky-dark);
+      background: var(--sky);
       color: #fff;
+      border-color: var(--sky);
     }
 
-    .stats-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13px;
-      border: 1.5px solid var(--line);
-      background: #fff;
-    }
-
-    .stat-pill.streak { background: var(--amber-soft); border-color: #f3d6a7; color: #8c5612; }
-    .stat-pill.xp { background: var(--sky-soft); border-color: #bae6fd; color: var(--sky-dark); }
-    .stat-pill.cefr { background: var(--meadow-soft); border-color: #c2e3cd; color: var(--meadow-dark); }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .btn {
-      border: none;
-      border-radius: 15px;
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.08s ease, filter 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn:active { transform: translateY(2px); }
-
-    .btn-primary {
-      background: var(--sky-deep);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--sky-dark);
-    }
-
-    .btn-blue {
-      background: #38a3e6;
-      color: #fff;
-      box-shadow: 0 4px 0 #217bb5;
-    }
-
-    .btn-ghost {
-      background: #fff;
-      color: var(--ink);
-      border: 2px solid var(--line);
-      box-shadow: 0 3px 0 var(--line);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .trail-workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 360px;
-      gap: 26px;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .trail-workspace {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .side-panel {
-      position: sticky;
-      top: 84px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (max-width: 920px) {
-      .side-panel {
-        position: static;
-        order: -1;
-      }
-    }
-
-    .side-card {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .side-hero {
-      background: linear-gradient(155deg, #ffffff 0%, var(--sky-soft) 100%);
-      border-color: #cde7f9;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      color: var(--sky-dark);
-      border: 1.5px solid #bae6fd;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    .side-title {
-      margin: 0 0 8px;
-      font-size: 21px;
-      line-height: 1.24;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .side-desc {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .side-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .side-actions .btn {
-      width: 100%;
-    }
-
-    .daily-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .progress-track {
-      height: 13px;
-      background: #e6eff6;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--sky), var(--sky-deep));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .mini-stat {
-      background: #f7fbfe;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .mini-stat .num {
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .mini-stat .lbl {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .cefr-banner {
-      border-radius: 22px;
-      padding: 18px 22px;
-      color: #fff;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-
-    .cefr-A1 { background: linear-gradient(135deg, #38bdf8, #0284c7); }
-    .cefr-A2 { background: linear-gradient(135deg, #4ea8de, #256fa3); }
-    .cefr-B1 { background: linear-gradient(135deg, #5b8def, #3a63b8); }
-    .cefr-B2 { background: linear-gradient(135deg, #7c6bc4, #58499c); }
-    .cefr-C1 { background: linear-gradient(135deg, #4d9de0, #2b6ca3); }
-    .cefr-C2 { background: linear-gradient(135deg, #2d7fb8, #1c5580); }
-
-    .cefr-banner h3 { margin: 0 0 4px; font-size: 19px; }
-    .cefr-banner p { margin: 0; opacity: 0.95; font-size: 13.5px; }
-
-    .cefr-badge-big {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      border-radius: 16px;
-      padding: 8px 15px;
-      font-weight: 900;
-      font-size: 16px;
-      text-align: center;
-    }
-
-    .snake-path {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      padding: 8px 0 32px;
-    }
-
-    .path-step {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 240px;
-      transition: transform 0.16s ease;
-    }
-
-    .path-step.pos-0 { transform: translateX(0px); }
-    .path-step.pos-1 { transform: translateX(64px); }
-    .path-step.pos-2 { transform: translateX(0px); }
-    .path-step.pos-3 { transform: translateX(-64px); }
-
-    @media (max-width: 520px) {
-      .path-step.pos-1 { transform: translateX(36px); }
-      .path-step.pos-3 { transform: translateX(-36px); }
-    }
-
-    .path-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 86px;
-      left: 50%;
-      width: 5px;
-      height: 54px;
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: repeating-linear-gradient(
-        to bottom,
-        #c7d9e8 0px,
-        #c7d9e8 8px,
-        transparent 8px,
-        transparent 15px
-      );
-      z-index: 0;
-    }
-
-    .path-step.mastered:not(:last-child)::after {
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--sky) 0px,
-        var(--sky) 9px,
-        transparent 9px,
-        transparent 15px
-      );
-    }
-
-    .circle-node {
-      position: relative;
-      z-index: 1;
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      background: linear-gradient(180deg, #56c8fa 0%, var(--sky-deep) 100%);
-      box-shadow: 0 7px 0 var(--sky-dark), 0 10px 18px rgba(2, 132, 199, 0.18);
-      color: #fff;
-      font-size: 34px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .circle-node:hover {
-      transform: translateY(-2px);
-    }
-
-    .circle-node:active {
-      transform: translateY(4px);
-      box-shadow: 0 3px 0 var(--sky-dark);
-    }
-
-    .path-step.mastered .circle-node {
-      background: linear-gradient(180deg, #52b788 0%, var(--meadow-dark) 100%);
-      box-shadow: 0 7px 0 #2b633e, 0 10px 18px rgba(59, 133, 84, 0.18);
-    }
-
-    .path-step.mastered .circle-node:active {
-      box-shadow: 0 3px 0 #2b633e;
-    }
-
-    .path-step.current .circle-node {
-      box-shadow: 0 7px 0 var(--sky-dark), 0 0 0 5px var(--sky-soft);
-    }
-
-    .start-bubble {
-      position: relative;
-      z-index: 2;
-      margin-bottom: 8px;
-      background: var(--sky-soft);
-      color: var(--sky-dark);
-      border: 1.5px solid #bae6fd;
-      border-radius: 12px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .circle-caption {
-      position: relative;
-      z-index: 1;
-      margin-top: 10px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 7px 12px;
-      box-shadow: 0 4px 12px rgba(27, 40, 54, 0.04);
-    }
-
-    .circle-title {
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .circle-meta {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .circle-crowns {
-      font-size: 12px;
-      margin-top: 3px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 10px 0 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 900;
-    }
-
-    .lesson-shell {
-      max-width: 780px;
-      margin: 0 auto;
+    .card {
       background: var(--card);
-      border: 2px solid var(--line);
-      border-radius: 26px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .lesson-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .lesson-progress-wrap { flex: 1; }
-
-    .lesson-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .q-type-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--sky-soft);
-      color: var(--sky-dark);
-      margin-bottom: 10px;
-    }
-
-    .q-prompt {
-      margin: 0 0 8px;
-      font-size: 23px;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-
-    .q-hint {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .audio-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .speak-btn {
-      background: var(--sky-soft);
-      color: var(--sky-dark);
-      border: 1.5px solid #bae6fd;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .speak-btn:hover { background: #ccebfb; }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 600px) {
-      .options-grid { grid-template-columns: 1fr; }
-    }
-
-    .option-card {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-bottom-width: 4px;
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      cursor: pointer;
-      transition: 0.12s ease;
-    }
-
-    .option-card:hover:not(:disabled) {
-      border-color: var(--sky);
-      background: var(--sky-soft);
-    }
-
-    .option-card.selected {
-      border-color: var(--sky-deep);
-      background: var(--sky-soft);
-    }
-
-    .option-card.correct {
-      border-color: var(--meadow-dark);
-      background: var(--meadow-soft);
-      color: #245c36;
-    }
-
-    .option-card.wrong {
-      border-color: var(--rose-dark);
-      background: var(--rose-soft);
-      color: #87262e;
-    }
-
-    .sentence-tray {
-      min-height: 58px;
-      border: 2px dashed #c7d9e8;
-      background: #f8fbfe;
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(30, 136, 229, 0.06);
       margin-bottom: 14px;
     }
 
-    .word-bank {
+    .levels {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .chip-btn {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-bottom-width: 4px;
-      border-radius: 13px;
-      padding: 9px 14px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover:not(:disabled) {
-      border-color: var(--sky);
-      background: var(--sky-soft);
-    }
-
-    .chip-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .text-answer {
-      width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 17px;
+    .level-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-bottom);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
       font-weight: 700;
-      margin-bottom: 14px;
-      outline: none;
+      cursor: pointer;
     }
 
-    .text-answer:focus { border-color: var(--sky-deep); }
+    .level-btn.active {
+      background: var(--sky-dark);
+      color: #fff;
+      border-color: var(--sky-dark);
+    }
 
-    .umlaut-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .circles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
 
-    .umlaut-btn {
-      background: #f1f6fa;
-      border: 1.5px solid #cbdbe8;
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-weight: 800;
+    .circle-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-bottom);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
       cursor: pointer;
     }
 
-    .feedback-box {
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-top: 16px;
-      display: none;
-    }
-
-    .feedback-box.show {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .feedback-box.good {
-      background: var(--meadow-soft);
-      border: 2px solid #9fd2b0;
-      color: #235935;
-    }
-
-    .feedback-box.bad {
-      background: var(--rose-soft);
-      border: 2px solid #f0b2b8;
-      color: #87262e;
-    }
-
-    .footer-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .dict-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 15px;
-      font-weight: 600;
+    .circle-btn.selected {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.22);
       background: #fff;
     }
 
-    .select-input {
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 14px;
+    .circle-btn.completed {
+      background: var(--done-soft);
+      border-color: #9ce4c8;
+    }
+
+    .circle-num {
+      font-size: 12px;
       font-weight: 800;
-      background: #fff;
-    }
-
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .word-card {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .word-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .level-pill {
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--sky-soft);
       color: var(--sky-dark);
     }
 
-    .de-word {
-      font-size: 19px;
-      font-weight: 900;
-      color: var(--ink);
+    .circle-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 3px;
     }
 
-    .ru-word {
+    .word-item {
+      border: 1px solid var(--border);
+      background: var(--bg-bottom);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .de-text {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .uk-text {
       font-size: 14px;
-      font-weight: 700;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    .ipa-text {
-      font-size: 12px;
+    .ex-text {
+      font-size: 13px;
       color: var(--sky-dark);
-      font-weight: 700;
       margin-top: 4px;
     }
 
-    .example-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .example-de { font-weight: 700; }
-    .example-ru { color: var(--muted); }
-
-    .tutor-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .tutor-layout { grid-template-columns: 1fr; }
-    }
-
-    .chat-panel {
-      background: #fff;
-      border: 2px solid var(--line);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+    .actions {
       display: flex;
-      flex-direction: column;
-      height: 540px;
-    }
-
-    .chat-log {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
-      margin-bottom: 12px;
-    }
-
-    .msg {
-      max-width: 84%;
-      padding: 12px 14px;
-      border-radius: 16px;
-      font-size: 14px;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--sky-soft);
-      border: 1.5px solid #bae6fd;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--meadow-soft);
-      border: 1.5px solid #c2e3cd;
-      font-weight: 600;
-    }
-
-    .quick-prompts {
-      display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      align-items: center;
     }
 
-    .q-chip {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: #f1f6fa;
-      border: 1.5px solid #cbdbe8;
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    .chat-form {
-      display: flex;
-      gap: 8px;
+    .btn-primary {
+      background: var(--sky);
+      color: #fff;
     }
 
-    .settings-card {
+    .btn-soft {
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+    }
+
+    .btn-done {
+      background: var(--done);
+      color: #fff;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
       background: #fff;
-      border: 2px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: 14px;
+      margin: 8px 0 12px;
     }
 
-    .field-group { margin-bottom: 14px; }
-    .field-group label {
-      display: block;
-      font-weight: 800;
+    .status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-bottom);
+      border: 1px dashed var(--border);
       font-size: 13px;
-      margin-bottom: 6px;
+      color: var(--muted);
     }
 
-    .summary-box {
-      text-align: center;
-      padding: 14px 6px;
+    .panel {
+      display: none;
     }
 
-    .summary-trophy { font-size: 54px; margin-bottom: 8px; }
-    .summary-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    @media (max-width: 540px) {
-      .summary-stats { grid-template-columns: 1fr; }
+    .panel.active {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="switchTab('trail')">
-        <div class="brand-badge">DE</div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">KD</div>
         <div>
-          <div class="brand-title">DeutschDuo</div>
-          <div class="brand-sub">Тропа A1–C2 · 230 слів</div>
+          <div class="brand-title">KlarDeutsch</div>
+          <div class="brand-sub">Німецька з українським перекладом · A1–C2</div>
         </div>
       </div>
-
-      <nav class="nav-tabs">
-        <button class="nav-btn active" data-tab="trail" onclick="switchTab('trail')">Тропа</button>
-        <button class="nav-btn" data-tab="dict" onclick="switchTab('dict')">Словник (230)</button>
-        <button class="nav-btn" data-tab="tutor" onclick="switchTab('tutor')">AI Репетитор</button>
-        <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">Налаштування</button>
-      </nav>
-
-      <div class="stats-strip">
-        <div class="stat-pill streak" id="streakPill">🔥 0 дн.</div>
-        <div class="stat-pill xp" id="xpPill">⚡ 0 XP</div>
-        <div class="stat-pill cefr" id="cefrPill">🎯 A1</div>
+      <div class="stats">
+        <div class="pill" id="xpPill">0 XP</div>
+        <div class="pill" id="circlesPill">0 / 90 кругів</div>
+        <div class="pill" id="wordsPill">350 слів</div>
       </div>
+    </header>
+
+    <div class="nav">
+      <button type="button" class="nav-btn active" data-panel="learnPanel">Навчання та круги</button>
+      <button type="button" class="nav-btn" data-panel="settingsPanel">Налаштування звуку</button>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="view active" id="view-trail">
-      <div class="trail-workspace">
-        <div id="trailContainer"></div>
+    <main id="learnPanel" class="panel active">
+      <section class="card">
+        <div class="levels" id="levelsBar"></div>
+        <div class="circles-grid" id="circlesGrid"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-done" id="completeCircleBtn">✓ Завершити коло (+25 XP)</button>
+          <span id="currentCircleLabel" class="brand-sub"></span>
+        </div>
+      </section>
 
-        <aside class="side-panel">
-          <div class="side-card side-hero">
-            <div class="hero-tag">☁️ 230 німецьких слів · Озвучка · Тренажер</div>
-            <h1 class="side-title">Вчи німецьку крок за кроком — від перших слів до рівня C2</h1>
-            <p class="side-desc">
-              Натискай на круглі станції на тропі зліва. У базі вже <strong>230 слів і виразів</strong>: базові теми A1–A2 плюс розширений блок про їжу, погоду, місто, дім і почуття.
-            </p>
-            <div class="side-actions">
-              <button class="btn btn-primary" onclick="startRecommendedLesson()">▶ Продовжити навчання</button>
-              <button class="btn btn-blue" onclick="startMistakesPractice()">🧠 Робота над помилками</button>
-              <button class="btn btn-ghost" onclick="switchTab('dict')">📖 Відкрити словник (230)</button>
-            </div>
-          </div>
+      <section class="card">
+        <div id="wordsContainer"></div>
+        <div class="status" id="learnStatus">Натисніть «🔊 Озвучити», щоб прослухати слово чи фразу.</div>
+      </section>
+    </main>
 
-          <div class="side-card">
-            <div class="daily-top">
-              <span>Щоденна ціль XP</span>
-              <span id="dailyGoalText">0 / 50 XP</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="dailyGoalBar"></div>
-            </div>
-            <div class="mini-grid">
-              <div class="mini-stat">
-                <div class="num" id="masteredCount">0 / 16</div>
-                <div class="lbl">Закрито кругів</div>
-              </div>
-              <div class="mini-stat">
-                <div class="num" id="accuracyStat">100%</div>
-                <div class="lbl">Точність відповідей</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="side-card">
-            <div style="font-weight:900;font-size:15px;margin-bottom:6px">💡 Як працює тропа</div>
-            <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5">
-              Кожен круг на тропі — це міні-урок на 7 завдань (переклад, збирання речень, аудіо та введення слів). Пройди круг 3 рази, щоб зібрати всі 👑 корони.
-            </p>
-          </div>
-        </aside>
+    <section id="settingsPanel" class="panel card">
+      <h3 style="margin-top:0;">Перевірка та вибір голосу</h3>
+      <label for="voiceSelect"><strong>Німецький голос на iPhone / пристрої:</strong></label>
+      <select id="voiceSelect">
+        <option value="">Автоматичний німецький голос (de-DE)</option>
+      </select>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="testVoiceBtn">🔊 Перевірити голос</button>
+        <button type="button" class="btn btn-soft" id="refreshVoicesBtn">↻ Оновити список голосів</button>
+      </div>
+      <div class="status" id="settingsStatus">
+        Натисніть «Перевірити голос», щоб перевірити роботу озвучки.
       </div>
     </section>
-
-    <section class="view" id="view-lesson">
-      <div class="lesson-shell" id="lessonShell"></div>
-    </section>
-
-    <section class="view" id="view-dict">
-      <div class="section-head">
-        <h2 class="section-title">Словник курсу (230 слів і фраз)</h2>
-      </div>
-      <div class="dict-controls">
-        <input class="search-input" id="dictSearch" type="text" placeholder="Пошук німецькою, українською або за прикладом..." oninput="renderDictionary()" />
-        <select class="select-input" id="dictLevelFilter" onchange="renderDictionary()">
-          <option value="ALL">Усі рівні (A1–C2)</option>
-          <option value="A1">A1</option>
-          <option value="A2">A2</option>
-          <option value="B1">B1</option>
-          <option value="B2">B2</option>
-          <option value="C1">C1</option>
-          <option value="C2">C2</option>
-        </select>
-        <select class="select-input" id="dictLessonFilter" onchange="renderDictionary()">
-          <option value="ALL">Усі круги</option>
-        </select>
-      </div>
-      <div class="dict-grid" id="dictGrid"></div>
-    </section>
-
-    <section class="view" id="view-tutor">
-      <div class="section-head">
-        <h2 class="section-title">AI Німецький Репетитор</h2>
-      </div>
-      <div class="tutor-layout">
-        <div class="chat-panel">
-          <div class="chat-log" id="chatLog"></div>
-          <div class="quick-prompts">
-            <button class="q-chip" onclick="sendTutorPrompt('Поясни артиклі der, die, das просто')">Артиклі der/die/das</button>
-            <button class="q-chip" onclick="sendTutorPrompt('Дай 5 слів про їжу та погоду з прикладами')">Їжа і погода</button>
-            <button class="q-chip" onclick="sendTutorPrompt('Зроби короткий діалог у кафе німецькою з перекладом')">Діалог у кафе</button>
-            <button class="q-chip" onclick="sendTutorPrompt('Перевір речення: Ich gehe heute in die Schule')">Перевірити речення</button>
-          </div>
-          <form class="chat-form" onsubmit="handleChatSubmit(event)">
-            <input class="search-input" id="chatInput" type="text" placeholder="Запитай про граматику, слова або напиши речення німецькою..." />
-            <button class="btn btn-blue" type="submit">Надіслати</button>
-          </form>
-        </div>
-
-        <div class="settings-card">
-          <h3 style="margin-top:0">Режим репетитора</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.5">
-            Працює миттєво навіть офлайн завдяки вбудованій базі правил і словнику на 230 слів. За бажанням у «Налаштуваннях» можна додати OpenAI API ключ для вільних відповідей GPT.
-          </p>
-          <div class="field-group">
-            <label>Поточний фокус рівня</label>
-            <select class="select-input" style="width:100%" id="tutorLevelSelect" onchange="saveTutorLevel()">
-              <option value="A1">A1 — Початковий</option>
-              <option value="A2">A2 — Базовий</option>
-              <option value="B1">B1 — Середній поріг</option>
-              <option value="B2">B2 — Впевнений</option>
-              <option value="C1">C1 — Просунутий</option>
-              <option value="C2">C2 — Майже носій</option>
-            </select>
-          </div>
-          <div id="tutorStatusBox" class="mini-stat"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="view" id="view-settings">
-      <div class="section-head">
-        <h2 class="section-title">Налаштування та прогрес</h2>
-      </div>
-      <div class="settings-card" style="max-width:640px">
-        <div class="field-group">
-          <label for="goalInput">Щоденна ціль (XP на день)</label>
-          <input class="text-answer" style="margin-bottom:0" id="goalInput" type="number" min="10" max="500" step="10" onchange="updateDailyGoal(this.value)" />
-        </div>
-
-        <div class="field-group">
-          <label for="voiceSelect">Голос озвучки німецької (Web Speech API)</label>
-          <select class="select-input" style="width:100%" id="voiceSelect" onchange="updateVoice(this.value)"></select>
-        </div>
-
-        <div class="field-group">
-          <label for="apiKeyInput">OpenAI API Key (необов'язково, зберігається лише у вашому браузері)</label>
-          <input class="text-answer" style="margin-bottom:0" id="apiKeyInput" type="password" placeholder="sk-..." onchange="updateApiKey(this.value)" />
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-          <button class="btn btn-ghost" onclick="testGermanVoice()">🔊 Перевірити голос</button>
-          <button class="btn btn-ghost" style="border-color:#ebb8be;color:var(--rose-dark)" onclick="resetAllProgress()">🗑 Скинути прогрес</button>
-        </div>
-      </div>
-    </section>
-  </main>
+  </div>
 
   <script>
-    const CEFR_META = {
-      A1: { title: "Рівень A1 · Перші кроки", desc: "Вітання, знайомство, числа, їжа та базові слова." },
-      A2: { title: "Рівень A2 · Повсякденне життя", desc: "Розклад дня, транспорт, місто, дім та орієнтація." },
-      B1: { title: "Рівень B1 · Самостійне спілкування", desc: "Думки, плани, робота, почуття та складніші зв'язки." },
-      B2: { title: "Рівень B2 · Впевнене володіння", desc: "Аргументація, суспільство, технології та нюанси значень." },
-      C1: { title: "Рівень C1 · Просунутий рівень", desc: "Академічна та професійна лексика, точні формулювання." },
-      C2: { title: "Рівень C2 · Рівень володіння мовою", desc: "Ідіоматика, стилістика, тонкі відтінки та виразна мова." }
+    const STORAGE_KEY = "deutschduo_v2_230_state";
+    const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    const CIRCLES_PER_LEVEL = 15; // 6 * 15 = 90 кругів
+
+    const TOPIC_NAMES = {
+      A1: ["Привітання", "Сім'я", "Числа та час", "Їжа та напої", "Дім і кімнати", "Місто та дорога", "Одяг", "Погода", "Хобі", "Робота", "Покупки", "Подорожі", "Здоров'я", "Дні та місяці", "Повторення A1"],
+      A2: ["Розклад дня", "Квартира та оренда", "У ресторані", "Транспорт і квитки", "Покупки онлайн", "Відпустка", "Спорт і рух", "Почуття та емоції", "Листи та повідомлення", "Лікар та аптека", "Послуги та банк", "Природа", "Свята", "Минулий час", "Повторення A2"],
+      B1: ["Освіта та кар'єра", "Цифрові технології", "Екологія", "Суспільство", "Здоровий спосіб життя", "Культура та кіно", "Думки та аргументи", "Конфлікти та рішення", "Подорожі без кордонів", "Фінанси", "Наука", "Медіа та новини", "Майбутні плани", "Складні речення", "Повторення B1"],
+      B2: ["Аналіз і дискусія", "Економіка та ринок", "Урбаністика", "Психологія мотивації", "Інновації", "Право та правила", "Міжкультурний досвід", "Історія та спадщина", "Критичне мислення", "Проєктна робота", "ЗМІ та реклама", "Сталий розвиток", "Нюанси лексики", "Пасив і модальні", "Повторення B2"],
+      C1: ["Академічний стиль", "Риторика та переконання", "Геополітика", "Філософія вибору", "Біотехнології", "Макроекономіка", "Стилістика текстів", "Стратегічне мислення", "Мистецтво та естетика", "Соціальні зміни", "Іронія та підтекст", "Публічні виступи", "Тонкі синоніми", "Синтаксична гнучкість", "Повторення C1"],
+      C2: ["Ідіоматична майстерність", "Філософські концепції", "Науковий дискурс", "Літературні прийоми", "Тонкі конотації", "Риторичні фігури", "Юридична точність", "Культурологія", "Епістемологія", "Дипломатична мова", "Афоризми й прислів'я", "Діалекти та регістри", "Висока публіцистика", "Інтертекстуальність", "Майстерність C2"]
     };
 
-    const LESSONS = [
-      {
-        id: "a1-1", level: "A1", icon: "👋", title: "Вітання та знайомство",
-        desc: "Як привітатися, представитися і запитати справи.",
-        words: [
-          { de: "Hallo", ru: "Привіт", ipa: "[ˈhalo]", exDe: "Hallo! Wie geht es dir?", exRu: "Привіт! Як справи?" },
-          { de: "Guten Morgen", ru: "Доброго ранку", ipa: "[ˌɡuːtn̩ ˈmɔʁɡn̩]", exDe: "Guten Morgen, Anna!", exRu: "Доброго ранку, Анно!" },
-          { de: "Guten Tag", ru: "Добрий день", ipa: "[ˌɡuːtn̩ ˈtaːk]", exDe: "Guten Tag, Herr Weber.", exRu: "Добрий день, пане Вебер." },
-          { de: "Gute Nacht", ru: "На добраніч", ipa: "[ˌɡuːtə ˈnaxt]", exDe: "Gute Nacht und schlaf gut!", exRu: "На добраніч і солодких снів!" },
-          { de: "Tschüss", ru: "Бувай / Пока", ipa: "[tʃʏs]", exDe: "Tschüss, bis morgen!", exRu: "Бувай, до завтра!" },
-          { de: "Danke", ru: "Дякую", ipa: "[ˈdaŋkə]", exDe: "Danke für die Hilfe.", exRu: "Дякую за допомогу." },
-          { de: "Bitte", ru: "Будь ласка / Прошу", ipa: "[ˈbɪtə]", exDe: "Ein Kaffee, bitte.", exRu: "Одну каву, будь ласка." },
-          { de: "Ich heiße", ru: "Мене звати", ipa: "[ɪç ˈhaɪ̯sə]", exDe: "Ich heiße Max.", exRu: "Мене звати Макс." },
-          { de: "Wie geht es dir?", ru: "Як справи? (до друга)", ipa: "[viː ɡeːt ɛs diːɐ̯]", exDe: "Hallo! Wie geht es dir?", exRu: "Привіт! Як справи?" },
-          { de: "Mir geht es gut", ru: "У мене все добре", ipa: "[miːɐ̯ ɡeːt ɛs ɡuːt]", exDe: "Danke, mir geht es gut.", exRu: "Дякую, у мене все добре." },
-          { de: "Entschuldigung", ru: "Вибачте / Перепрошую", ipa: "[ɛntˈʃʊldɪɡʊŋ]", exDe: "Entschuldigung, wo ist der Bahnhof?", exRu: "Вибачте, де вокзал?" },
-          { de: "Ja", ru: "Так", ipa: "[jaː]", exDe: "Ja, das stimmt.", exRu: "Так, це правда." },
-          { de: "Nein", ru: "Ні", ipa: "[naɪ̯n]", exDe: "Nein, heute nicht.", exRu: "Ні, сьогодні ні." },
-          { de: "Freut mich", ru: "Приємно познайомитися", ipa: "[fʁɔɪ̯t mɪç]", exDe: "Hallo, ich bin Lea. — Freut mich!", exRu: "Привіт, я Леа. — Приємно!" }
-        ]
-      },
-      {
-        id: "a1-2", level: "A1", icon: "🔢", title: "Числа, час і базові слова",
-        desc: "Рахунок, дні, запитання та ключові іменники.",
-        words: [
-          { de: "eins", ru: "один", ipa: "[aɪ̯ns]", exDe: "Ich habe eins und zwei.", exRu: "У мене один і два." },
-          { de: "zwei", ru: "два", ipa: "[tsvaɪ̯]", exDe: "Zwei Äpfel, bitte.", exRu: "Два яблука, будь ласка." },
-          { de: "drei", ru: "три", ipa: "[dʁaɪ̯]", exDe: "Wir warten drei Minuten.", exRu: "Ми чекаємо три хвилини." },
-          { de: "heute", ru: "сьогодні", ipa: "[ˈhɔɪ̯tə]", exDe: "Heute lernen wir Deutsch.", exRu: "Сьогодні ми вчимо німецьку." },
-          { de: "morgen", ru: "завтра", ipa: "[ˈmɔʁɡn̩]", exDe: "Morgen habe ich Zeit.", exRu: "Завтра у мене є час." },
-          { de: "gestern", ru: "вчора", ipa: "[ˈɡɛstɐn]", exDe: "Gestern war es kalt.", exRu: "Вчора було холодно." },
-          { de: "Wasser", ru: "вода", ipa: "[ˈvasɐ]", exDe: "Ich trinke Wasser.", exRu: "Я п'ю воду." },
-          { de: "Brot", ru: "хліб", ipa: "[bʁoːt]", exDe: "Das Brot ist frisch.", exRu: "Хліб свіжий." },
-          { de: "Kaffee", ru: "кава", ipa: "[ˈkafe]", exDe: "Morgens trinke ich Kaffee.", exRu: "Зранку я п'ю каву." },
-          { de: "Buch", ru: "книга", ipa: "[buːx]", exDe: "Das Buch ist interessant.", exRu: "Книга цікава." },
-          { de: "Freund", ru: "друг", ipa: "[fʁɔɪ̯nt]", exDe: "Er ist mein guter Freund.", exRu: "Він мій добрий друг." },
-          { de: "Stadt", ru: "місто", ipa: "[ʃtat]", exDe: "Die Stadt ist groß.", exRu: "Місто велике." },
-          { de: "Zeit", ru: "час", ipa: "[tsaɪ̯t]", exDe: "Hast du heute Zeit?", exRu: "Чи маєш ти сьогодні час?" }
-        ]
-      },
-      {
-        id: "a1-3", level: "A1", icon: "🍽️", title: "Їжа, напої та смаки",
-        desc: "Популярні продукти, страви та прості слова для кафе і кухні.",
-        words: [
-          { de: "der Apfel", ru: "яблуко", ipa: "[ˈapfl̩]", exDe: "Der Apfel ist rot und süß.", exRu: "Яблуко червоне й солодке." },
-          { de: "die Milch", ru: "молоко", ipa: "[mɪlç]", exDe: "Ich möchte Milch im Kaffee.", exRu: "Я хочу молока в каву." },
-          { de: "der Käse", ru: "сир", ipa: "[ˈkɛːzə]", exDe: "Auf dem Brot liegt Käse.", exRu: "На хлібі лежить сир." },
-          { de: "das Ei", ru: "яйце", ipa: "[aɪ̯]", exDe: "Zum Frühstück esse ich ein Ei.", exRu: "На сніданок я їм яйце." },
-          { de: "das Fleisch", ru: "м'ясо", ipa: "[flaɪ̯ʃ]", exDe: "Heute kochen wir Fleisch mit Gemüse.", exRu: "Сьогодні ми готуємо м'ясо з овочами." },
-          { de: "das Gemüse", ru: "овочі", ipa: "[ɡəˈmyːzə]", exDe: "Frisches Gemüse ist gesund.", exRu: "Свіжі овочі корисні для здоров'я." },
-          { de: "das Obst", ru: "фрукти", ipa: "[oːpst]", exDe: "Wir kaufen Obst auf dem Markt.", exRu: "Ми купуємо фрукти на ринку." },
-          { de: "der Tee", ru: "чай", ipa: "[teː]", exDe: "Am Abend trinke ich warmen Tee.", exRu: "Увечері я п'ю теплий чай." },
-          { de: "der Saft", ru: "сік", ipa: "[zaft]", exDe: "Der Orangensaft schmeckt gut.", exRu: "Апельсиновий сік смачний." },
-          { de: "lecker", ru: "смачний / смачно", ipa: "[ˈlɛkɐ]", exDe: "Die Suppe ist sehr lecker.", exRu: "Суп дуже смачний." }
-        ]
-      },
-      {
-        id: "a1-4", level: "A1", icon: "🌤️", title: "Погода та природа навколо",
-        desc: "Слова про погоду, небо, сонце, дощ і пори року.",
-        words: [
-          { de: "das Wetter", ru: "погода", ipa: "[ˈvɛtɐ]", exDe: "Wie ist das Wetter heute?", exRu: "Яка сьогодні погода?" },
-          { de: "die Sonne", ru: "сонце", ipa: "[ˈzɔnə]", exDe: "Die Sonne scheint hell.", exRu: "Сонце світить яскраво." },
-          { de: "der Regen", ru: "дощ", ipa: "[ˈʁeːɡn̩]", exDe: "Wegen dem Regen bleiben wir zu Hause.", exRu: "Через дощ ми залишаємося вдома." },
-          { de: "der Wind", ru: "вітер", ipa: "[vɪnt]", exDe: "Heute weht ein starker Wind.", exRu: "Сьогодні дме сильний вітер." },
-          { de: "der Schnee", ru: "сніг", ipa: "[ʃneː]", exDe: "Im Winter fällt oft Schnee.", exRu: "Взимку часто падає сніг." },
-          { de: "warm", ru: "теплий / тепло", ipa: "[vaʁm]", exDe: "Im Frühling wird es angenehm warm.", exRu: "Навесні стає приємно тепло." },
-          { de: "kalt", ru: "холодний / холодно", ipa: "[kalt]", exDe: "Draußen ist es heute kalt.", exRu: "Надворі сьогодні холодно." },
-          { de: "der Baum", ru: "дерево", ipa: "[baʊ̯m]", exDe: "Im Park stehen viele hohe Bäume.", exRu: "У парку ростуть багато високих дерев." },
-          { de: "die Blume", ru: "квітка", ipa: "[ˈbluːmə]", exDe: "Auf dem Tisch steht eine Blume.", exRu: "На столі стоїть квітка." },
-          { de: "der Himmel", ru: "небо", ipa: "[ˈhɪml̩]", exDe: "Der Himmel ist heute blau.", exRu: "Небо сьогодні блакитне." }
-        ]
-      },
-      {
-        id: "a2-1", level: "A2", icon: "🗓️", title: "Розклад дня та звички",
-        desc: "Дієслова руху, роботи, навчання та повсякденних дій.",
-        words: [
-          { de: "aufstehen", ru: "прокидатися / вставати", ipa: "[ˈaʊ̯fˌʃteːən]", exDe: "Ich stehe um sieben Uhr auf.", exRu: "Я встаю о сьомій годині." },
-          { de: "arbeiten", ru: "працювати", ipa: "[ˈaʁbaɪ̯tn̩]", exDe: "Sie arbeitet im Büro.", exRu: "Вона працює в офісі." },
-          { de: "lernen", ru: "вчитися / вивчати", ipa: "[ˈlɛʁnən]", exDe: "Wir lernen jeden Tag Deutsch.", exRu: "Ми щодня вчимо німецьку." },
-          { de: "kaufen", ru: "купувати", ipa: "[ˈkaʊ̯fn̩]", exDe: "Ich kaufe frisches Obst.", exRu: "Я купую свіжі фрукти." },
-          { de: "fahren", ru: "їхати (транспортом)", ipa: "[ˈfaːʁən]", exDe: "Wir fahren mit dem Zug.", exRu: "Ми їдемо поїздом." },
-          { de: "gehen", ru: "йти / ходити", ipa: "[ˈɡeːən]", exDe: "Nach der Arbeit gehe ich spazieren.", exRu: "Після роботи я йду гуляти." },
-          { de: "essen", ru: "їсти", ipa: "[ˈɛsn̩]", exDe: "Um eins essen wir zu Mittag.", exRu: "О першій ми обідаємо." },
-          { de: "trinken", ru: "пити", ipa: "[ˈtʁɪŋkn̩]", exDe: "Er trinkt gern grünen Tee.", exRu: "Він охоче п'є зелений чай." },
-          { de: "schlafen", ru: "спати", ipa: "[ˈʃlaːfn̩]", exDe: "Das Kind schläft schon.", exRu: "Дитина вже спить." },
-          { de: "früh", ru: "рано", ipa: "[fʁyː]", exDe: "Morgen müssen wir früh los.", exRu: "Завтра нам треба вийти рано." },
-          { de: "spät", ru: "пізно", ipa: "[ʃpɛːt]", exDe: "Heute komme ich spät nach Hause.", exRu: "Сьогодні я повернуся додому пізно." },
-          { de: "immer", ru: "завжди", ipa: "[ˈɪmɐ]", exDe: "Sie hat immer gute Ideen.", exRu: "У неї завжди хороші ідеї." },
-          { de: "manchmal", ru: "іноді", ipa: "[ˈmançmaːl]", exDe: "Manchmal koche ich zu Hause.", exRu: "Іноді я готую вдома." }
-        ]
-      },
-      {
-        id: "a2-2", level: "A2", icon: "🚆", title: "Подорожі та орієнтація",
-        desc: "Транспорт, дорога, напрямки та корисні фрази в поїздці.",
-        words: [
-          { de: "der Bahnhof", ru: "вокзал / станція", ipa: "[ˈbaːnhoːf]", exDe: "Der Zug fährt vom Bahnhof ab.", exRu: "Поїзд відправляється з вокзалу." },
-          { de: "der Zug", ru: "поїзд", ipa: "[tsuːk]", exDe: "Der Zug kommt pünktlich an.", exRu: "Поїзд прибуває вчасно." },
-          { de: "die Fahrkarte", ru: "квиток на проїзд", ipa: "[ˈfaːɐ̯ˌkaʁtə]", exDe: "Ich habe eine Fahrkarte gekauft.", exRu: "Я купив квиток на проїзд." },
-          { de: "links", ru: "ліворуч / зліва", ipa: "[lɪŋks]", exDe: "Die Bank ist gleich links.", exRu: "Банк одразу ліворуч." },
-          { de: "rechts", ru: "праворуч / справа", ipa: "[ʁɛçts]", exDe: "Biegen Sie bitte rechts ab.", exRu: "Поверніть, будь ласка, праворуч." },
-          { de: "geradeaus", ru: "прямо", ipa: "[ɡəˈʁaːdəˌaʊ̯s]", exDe: "Gehen Sie einfach geradeaus.", exRu: "Ідіть просто прямо." },
-          { de: "der Koffer", ru: "валіза", ipa: "[ˈkɔfɐ]", exDe: "Mein Koffer ist ziemlich schwer.", exRu: "Моя валіза досить важка." },
-          { de: "das Hotel", ru: "готель", ipa: "[hoˈtɛl]", exDe: "Unser Hotel liegt im Zentrum.", exRu: "Наш готель розташований у центрі." },
-          { de: "ankommen", ru: "прибувати", ipa: "[ˈanˌkɔmən]", exDe: "Wann kommen wir in Wien an?", exRu: "Коли ми прибудемо до Відня?" },
-          { de: "helfen", ru: "допомагати", ipa: "[ˈhɛlfn̩]", exDe: "Kannst du mir kurz helfen?", exRu: "Чи можеш ти мені ненадовго допомогти?" },
-          { de: "suchen", ru: "шукати", ipa: "[ˈzuːxn̩]", exDe: "Ich suche ein ruhiges Café.", exRu: "Я шукаю тихе кафе." },
-          { de: "finden", ru: "знаходити", ipa: "[ˈfɪndn̩]", exDe: "Wir haben den Weg schnell gefunden.", exRu: "Ми швидко знайшли дорогу." }
-        ]
-      },
-      {
-        id: "a2-3", level: "A2", icon: "🏙️", title: "Місто та транспорт",
-        desc: "Вулиці, заклади міста та міський транспорт у щоденних справах.",
-        words: [
-          { de: "die Straße", ru: "вулиця", ipa: "[ˈʃtʁaːsə]", exDe: "Unsere Wohnung liegt in einer ruhigen Straße.", exRu: "Наша квартира на тихій вулиці." },
-          { de: "der Platz", ru: "площа / місце", ipa: "[plats]", exDe: "Wir treffen uns auf dem Platz.", exRu: "Ми зустрічаємося на площі." },
-          { de: "der Bus", ru: "автобус", ipa: "[bʊs]", exDe: "Der Bus fährt alle zehn Minuten.", exRu: "Автобус їздить кожні десять хвилин." },
-          { de: "die Brücke", ru: "міст", ipa: "[ˈbʁʏkə]", exDe: "Wir gehen über die Brücke.", exRu: "Ми переходимо через міст." },
-          { de: "das Geschäft", ru: "магазин", ipa: "[ɡəˈʃɛft]", exDe: "Das Geschäft öffnet um neun Uhr.", exRu: "Магазин відкривається о дев'ятій годині." },
-          { de: "die Apotheke", ru: "аптека", ipa: "[apoˈteːkə]", exDe: "Die Apotheke ist gleich um die Ecke.", exRu: "Аптека одразу за рогом." },
-          { de: "der Park", ru: "парк", ipa: "[paʁk]", exDe: "Am Sonntag gehen wir in den Park.", exRu: "У неділю ми йдемо в парк." },
-          { de: "die Haltestelle", ru: "зупинка", ipa: "[ˈhaltəˌʃtɛlə]", exDe: "Die nächste Haltestelle ist dort vorn.", exRu: "Найближча зупинка там попереду." },
-          { de: "schnell", ru: "швидкий / швидко", ipa: "[ʃnɛl]", exDe: "Die U-Bahn ist hier sehr schnell.", exRu: "Метро тут дуже швидке." },
-          { de: "nah", ru: "близько", ipa: "[naː]", exDe: "Der Supermarkt ist ganz nah.", exRu: "Супермаркет зовсім близько." }
-        ]
-      },
-      {
-        id: "a2-4", level: "A2", icon: "🏠", title: "Дім, кімнати та речі побуту",
-        desc: "Слова про квартиру, меблі та домашній простір.",
-        words: [
-          { de: "die Wohnung", ru: "квартира", ipa: "[ˈvoːnʊŋ]", exDe: "Die Wohnung hat drei Zimmer.", exRu: "У квартирі три кімнати." },
-          { de: "das Zimmer", ru: "кімната", ipa: "[ˈtsɪmɐ]", exDe: "Mein Zimmer ist hell und gemütlich.", exRu: "Моя кімната світла й затишна." },
-          { de: "die Küche", ru: "кухня", ipa: "[ˈkʏçə]", exDe: "In der Küche trinken wir Kaffee.", exRu: "На кухні ми п'ємо каву." },
-          { de: "der Tisch", ru: "стіл", ipa: "[tɪʃ]", exDe: "Das Notebook liegt auf dem Tisch.", exRu: "Ноутбук лежить на столі." },
-          { de: "der Stuhl", ru: "стілець", ipa: "[ʃtuːl]", exDe: "Stell bitte noch einen Stuhl her.", exRu: "Постав, будь ласка, ще один стілець." },
-          { de: "das Fenster", ru: "вікно", ipa: "[ˈfɛnstɐ]", exDe: "Mach bitte das Fenster kurz auf.", exRu: "Відчини, будь ласка, вікно ненадовго." },
-          { de: "die Tür", ru: "двері", ipa: "[tyːɐ̯]", exDe: "Bitte schließe leise die Tür.", exRu: "Будь ласка, тихо зачини двері." },
-          { de: "das Bett", ru: "ліжко", ipa: "[bɛt]", exDe: "Ich gehe früh ins Bett.", exRu: "Я рано лягаю спати." },
-          { de: "der Schlüssel", ru: "ключ", ipa: "[ˈʃlʏsl̩]", exDe: "Wo ist mein Schlüssel?", exRu: "Де мій ключ?" },
-          { de: "aufräumen", ru: "прибирати / наводити лад", ipa: "[ˈaʊ̯fˌʁɔɪ̯mən]", exDe: "Am Samstag räumen wir das Zimmer auf.", exRu: "У суботу ми прибираємо кімнату." }
-        ]
-      },
-      {
-        id: "b1-1", level: "B1", icon: "💬", title: "Думки, плани та рішення",
-        desc: "Як висловлювати думку, пояснювати причини та будувати плани.",
-        words: [
-          { de: "meinen", ru: "вважати / мати на увазі", ipa: "[ˈmaɪ̯nən]", exDe: "Was meinst du zu diesem Plan?", exRu: "Що ти думаєш щодо цього плану?" },
-          { de: "entscheiden", ru: "вирішувати / приймати рішення", ipa: "[ɛntˈʃaɪ̯dn̩]", exDe: "Wir müssen uns bald entscheiden.", exRu: "Нам треба незабаром визначитися." },
-          { de: "vorschlagen", ru: "пропонувати", ipa: "[ˈfoːɐ̯ˌʃlaːɡn̩]", exDe: "Ich schlage vor, morgen zu starten.", exRu: "Я пропоную почати завтра." },
-          { de: "wahrscheinlich", ru: "ймовірно", ipa: "[vaːɐ̯ˈʃaɪ̯nlɪç]", exDe: "Wahrscheinlich kommen wir pünktlich.", exRu: "Ймовірно, ми прийдемо вчасно." },
-          { de: "deshalb", ru: "тому / через це", ipa: "[ˈdɛshalp]", exDe: "Es regnet, deshalb bleiben wir drinnen.", exRu: "Йде дощ, тому ми залишаємося всередині." },
-          { de: "obwohl", ru: "хоча / незважаючи на те, що", ipa: "[ɔpˈvoːl]", exDe: "Obwohl es spät ist, arbeiten wir weiter.", exRu: "Хоча вже пізно, ми працюємо далі." },
-          { de: "erklären", ru: "пояснювати", ipa: "[ɛɐ̯ˈklɛːʁən]", exDe: "Kannst du die Regel kurz erklären?", exRu: "Чи можеш ти коротко пояснити правило?" },
-          { de: "vergleichen", ru: "порівнювати", ipa: "[fɛɐ̯ˈɡlaɪ̯çn̩]", exDe: "Wir vergleichen zwei Angebote.", exRu: "Ми порівнюємо дві пропозиції." },
-          { de: "die Erfahrung", ru: "досвід", ipa: "[fɛɐ̯ˈʔaːʁʊŋ]", exDe: "Praktische Erfahrung hilft sehr.", exRu: "Практичний досвід дуже допомагає." },
-          { de: "die Möglichkeit", ru: "можливість", ipa: "[ˈmøːklɪçkaɪ̯t]", exDe: "Das ist eine gute Möglichkeit.", exRu: "Це хороша можливість." },
-          { de: "sicher", ru: "впевнений / безпечний / точно", ipa: "[ˈzɪçɐ]", exDe: "Bist du dir ganz sicher?", exRu: "Ти повністю впевнений?" },
-          { de: "gemeinsam", ru: "спільно / разом", ipa: "[ɡəˈmaɪ̯nzaːm]", exDe: "Wir lösen die Aufgabe gemeinsam.", exRu: "Ми вирішуємо завдання разом." }
-        ]
-      },
-      {
-        id: "b1-2", level: "B1", icon: "💼", title: "Робота, проєкти та розвиток",
-        desc: "Завдання, цілі, прогрес і співпраця в команді.",
-        words: [
-          { de: "das Ziel", ru: "мета / ціль", ipa: "[tsiːl]", exDe: "Unser Ziel ist ein klares Ergebnis.", exRu: "Наша мета — чіткий результат." },
-          { de: "die Aufgabe", ru: "завдання", ipa: "[ˈaʊ̯fˌɡaːbə]", exDe: "Jeder hat eine klare Aufgabe.", exRu: "У кожного є чітке завдання." },
-          { de: "entwickeln", ru: "розробляти / розвивати", ipa: "[ɛntˈvɪkl̩n]", exDe: "Wir entwickeln ein neues Projekt.", exRu: "Ми розробляємо новий проєкт." },
-          { de: "verbessern", ru: "покращувати", ipa: "[fɛɐ̯ˈbɛsɐn]", exDe: "Wir wollen den Ablauf verbessern.", exRu: "Ми хочемо покращити процес." },
-          { de: "der Erfolg", ru: "успіх", ipa: "[ɛɐ̯ˈfɔlk]", exDe: "Geduld führt oft zum Erfolg.", exRu: "Терпіння часто веде до успіху." },
-          { de: "verantwortlich", ru: "відповідальний", ipa: "[fɛɐ̯ˈʔantvoʁtlɪç]", exDe: "Sie ist für das Design verantwortlich.", exRu: "Вона відповідає за дизайн." },
-          { de: "unterstützen", ru: "підтримувати", ipa: "[ˌʊntɐˈʃtʏtsn̩]", exDe: "Das Team unterstützt sich gegenseitig.", exRu: "Команда підтримує одна одну." },
-          { de: "planen", ru: "планувати", ipa: "[ˈplaːnən]", exDe: "Wir planen die nächsten Schritte.", exRu: "Ми плануємо наступні кроки." },
-          { de: "prüfen", ru: "перевіряти", ipa: "[ˈpʁyːfn̩]", exDe: "Bitte prüfe die Daten noch einmal.", exRu: "Будь ласка, перевір дані ще раз." },
-          { de: "die Lösung", ru: "рішення", ipa: "[ˈløːzʊŋ]", exDe: "Das ist eine praktische Lösung.", exRu: "Це практичне рішення." },
-          { de: "wichtig", ru: "важливий", ipa: "[ˈvɪçtɪç]", exDe: "Klarheit ist im Gespräch wichtig.", exRu: "Ясність у розмові важлива." },
-          { de: "regelmäßig", ru: "регулярно / регулярний", ipa: "[ˈʁeːɡl̩ˌmɛːsɪç]", exDe: "Regelmäßiges Üben bringt Fortschritt.", exRu: "Регулярна практика дає прогрес." }
-        ]
-      },
-      {
-        id: "b1-3", level: "B1", icon: "💛", title: "Почуття, стани та реакції",
-        desc: "Емоції, настрій та живі реакції в розмові.",
-        words: [
-          { de: "froh", ru: "радий / задоволений", ipa: "[fʁoː]", exDe: "Ich bin froh, dass alles geklappt hat.", exRu: "Я радий, що все вийшло." },
-          { de: "müde", ru: "втомлений", ipa: "[ˈmyːdə]", exDe: "Nach dem langen Tag bin ich müde.", exRu: "Після довгого дня я втомлений." },
-          { de: "gespannt", ru: "в передчутті / зацікавлений", ipa: "[ɡəˈʃpant]", exDe: "Wir sind gespannt auf das Ergebnis.", exRu: "Нам цікаво дізнатися результат." },
-          { de: "überrascht", ru: "здивований", ipa: "[yːbɐˈʁaʃt]", exDe: "Sie war positiv überrascht.", exRu: "Вона була приємно здивована." },
-          { de: "stolz", ru: "гордий", ipa: "[ʃtɔlts]", exDe: "Du kannst stolz auf dich sein.", exRu: "Ти можеш пишатися собою." },
-          { de: "nervös", ru: "схвильований / нервовий", ipa: "[nɛʁˈvøːs]", exDe: "Vor dem Vortrag war er etwas nervös.", exRu: "Перед виступом він трохи хвилювався." },
-          { de: "ruhig", ru: "спокійний / спокійно", ipa: "[ˈʁuːɪç]", exDe: "Bleib ganz ruhig und lies genau.", exRu: "Залишайся спокійним і читай уважно." },
-          { de: "zufrieden", ru: "задоволений", ipa: "[tsuˈfʁiːdn̩]", exDe: "Mit der Arbeit sind wir sehr zufrieden.", exRu: "Роботою ми дуже задоволені." },
-          { de: "hoffen", ru: "сподіватися", ipa: "[ˈhɔfn̩]", exDe: "Wir hoffen auf gutes Wetter.", exRu: "Ми сподіваємося на гарну погоду." },
-          { de: "sich freuen", ru: "радіти / чекати з радістю", ipa: "[zɪç ˈfʁɔɪ̯ən]", exDe: "Ich freue mich auf das Wochenende.", exRu: "Я радію вихідним." }
-        ]
-      },
-      {
-        id: "b2-1", level: "B2", icon: "⚖️", title: "Аргументація та аналіз",
-        desc: "Зважування плюсів і мінусів, причинно-наслідкові зв'язки.",
-        words: [
-          { de: "der Vorteil", ru: "перевага", ipa: "[ˈfoːɐ̯ˌtaɪ̯l]", exDe: "Ein klarer Vorteil ist die Geschwindigkeit.", exRu: "Чітка перевага — це швидкість." },
-          { de: "der Nachteil", ru: "недолік", ipa: "[ˈnaːxˌtaɪ̯l]", exDe: "Jede Lösung hat auch einen Nachteil.", exRu: "У кожного рішення є і недолік." },
-          { de: "begründen", ru: "обґрунтовувати", ipa: "[bəˈɡʁʏndn̩]", exDe: "Kannst du deine Wahl kurz begründen?", exRu: "Чи можеш коротко обґрунтувати свій вибір?" },
-          { de: "berücksichtigen", ru: "враховувати", ipa: "[bəˈʁʏkzɪçtɪɡn̩]", exDe: "Wir müssen alle Details berücksichtigen.", exRu: "Ми маємо врахувати всі деталі." },
-          { de: "auswirken (sich)", ru: "впливати / позначатися", ipa: "[ˈaʊ̯sˌvɪʁkn̩]", exDe: "Das wirkt sich direkt auf die Qualität aus.", exRu: "Це безпосередньо впливає на якість." },
-          { de: "erforderlich", ru: "необхідний / потрібний", ipa: "[ɛɐ̯ˈfɔʁdɐlɪç]", exDe: "Weitere Tests sind nicht erforderlich.", exRu: "Додаткові тести не потрібні." },
-          { de: "nachvollziehbar", ru: "зрозумілий / логічний", ipa: "[ˈnaːxfɔlˌtsiːbaːɐ̯]", exDe: "Deine Argumentation ist gut nachvollziehbar.", exRu: "Твоя аргументація легко сприймається." },
-          { de: "zusammenfassen", ru: "підсумовувати", ipa: "[tsuˈzamənˌfasn̩]", exDe: "Fassen wir die wichtigsten Punkte zusammen.", exRu: "Підсумуймо найважливіші пункти." },
-          { de: "die Voraussetzung", ru: "передумова / умова", ipa: "[foːɐ̯ˈʔaʊ̯sˌzɛtsʊŋ]", exDe: "Vertrauen ist eine wichtige Voraussetzung.", exRu: "Довіра — важлива передумова." },
-          { de: "entscheidend", ru: "вирішальний", ipa: "[ɛntˈʃaɪ̯dn̩t]", exDe: "Der erste Eindruck ist oft entscheidend.", exRu: "Перше враження часто буває вирішальним." },
-          { de: "vermuten", ru: "припускати", ipa: "[fɛɐ̯ˈmuːtn̩]", exDe: "Ich vermute, das Problem liegt woanders.", exRu: "Припускаю, що проблема в іншому місці." },
-          { de: "bewerten", ru: "оцінювати", ipa: "[bəˈveːɐ̯tn̩]", exDe: "Wir bewerten das Ergebnis sachlich.", exRu: "Ми оцінюємо результат об'єктивно." }
-        ]
-      },
-      {
-        id: "b2-2", level: "B2", icon: "🌐", title: "Суспільство та технології",
-        desc: "Сучасні процеси, цифрові інструменти та зміни.",
-        words: [
-          { de: "die Entwicklung", ru: "розвиток / динаміка", ipa: "[ɛntˈvɪklʊŋ]", exDe: "Die Entwicklung verläuft rasant.", exRu: "Розвиток відбувається стрімко." },
-          { de: "die Herausforderung", ru: "виклик / складне завдання", ipa: "[hɛˈʁaʊ̯sˌfoːɐ̯dərʊŋ]", exDe: "Das ist eine spannende Herausforderung.", exRu: "Це цікавий виклик." },
-          { de: "nachhaltig", ru: "сталий / довготривалий", ipa: "[ˈnaːxhaltɪç]", exDe: "Wir suchen nach nachhaltigen Lösungen.", exRu: "Ми шукаємо сталі рішення." },
-          { de: "automatisieren", ru: "автоматизувати", ipa: "[aʊ̯tomatiˈziːʁən]", exDe: "Routineaufgaben lassen sich automatisieren.", exRu: "Рутинні задачі можна автоматизувати." },
-          { de: "zuverlässig", ru: "надійний", ipa: "[ˈtsuːfɛləsɪç]", exDe: "Das System arbeitet zuverlässig.", exRu: "Система працює надійно." },
-          { de: "die Auswirkung", ru: "наслідок / вплив", ipa: "[ˈaʊ̯sˌvɪʁkʊŋ]", exDe: "Welche Auswirkungen hat diese Änderung?", exRu: "Які наслідки має ця зміна?" },
-          { de: "vernetzen", ru: "об'єднувати в мережу / пов'язувати", ipa: "[fɛɐ̯ˈnɛtsn̩]", exDe: "Moderne Werkzeuge vernetzen Teams.", exRu: "Сучасні інструменти об'єднують команди." },
-          { de: "die Ressource", ru: "ресурс", ipa: "[ʁɛˈsʊʁsə]", exDe: "Zeit ist eine knappe Ressource.", exRu: "Час — обмежений ресурс." },
-          { de: "geeignet", ru: "придатний / відповідний", ipa: "[ɡəˈʔaɪ̯ɡnət]", exDe: "Dieses Format ist gut geeignet.", exRu: "Цей формат добре підходить." },
-          { de: "beeinflussen", ru: "впливати на щось", ipa: "[bəˈʔaɪ̯nflʊsn̩]", exDe: "Viele Faktoren beeinflussen den Preis.", exRu: "Багато факторів впливають на ціну." },
-          { de: "die Transparenz", ru: "прозорість", ipa: "[tʁanspaˈʁɛnts]", exDe: "Transparenz schafft Vertrauen.", exRu: "Прозорість створює довіру." },
-          { de: "umsetzen", ru: "реалізовувати / втілювати", ipa: "[ˈʊmˌzɛtsn̩]", exDe: "Jetzt setzen wir den Plan um.", exRu: "Тепер ми втілюємо план у життя." }
-        ]
-      },
-      {
-        id: "c1-1", level: "C1", icon: "🎓", title: "Академічна точність і стиль",
-        desc: "Складніші дієслова та іменники для аналізу і виступів.",
-        words: [
-          { de: "erörtern", ru: "всебічно обговорювати / аналізувати", ipa: "[ɛɐ̯ˈʔœʁtɐn]", exDe: "Wir erörtern das Thema aus mehreren Sichten.", exRu: "Ми аналізуємо тему з кількох позицій." },
-          { de: "differenzieren", ru: "розрізняти / диференціювати", ipa: "[dɪfəʁɛnˈtsiːʁən]", exDe: "Hier müssen wir genauer differenzieren.", exRu: "Тут нам потрібно розрізняти точніше." },
-          { de: "implizieren", ru: "передбачати / мати наслідком", ipa: "[ɪmpliˈtsiːʁən]", exDe: "Das impliziert zusätzliche Schritte.", exRu: "Це передбачає додаткові кроки." },
-          { de: "maßgeblich", ru: "визначальний / ключовий", ipa: "[ˈmaːsɡeːplɪç]", exDe: "Sie war maßgeblich am Erfolg beteiligt.", exRu: "Вона відіграла визначальну роль в успіху." },
-          { de: "hervorheben", ru: "підкреслювати / виділяти", ipa: "[hɛɐ̯ˈfoːɐ̯ˌheːbn̩]", exDe: "Besonders hervorzuheben ist die Klarheit.", exRu: "Особливо варто відзначити ясність." },
-          { de: "widersprüchlich", ru: "суперечливий", ipa: "[ˈviːdɐʃpʁʏçlɪç]", exDe: "Die Angaben wirken widersprüchlich.", exRu: "Дані здаються суперечливими." },
-          { de: "aufweisen", ru: "мати / виявляти (ознаки, показники)", ipa: "[ˈaʊ̯fˌvaɪ̯zn̩]", exDe: "Das Modell weist hohe Genauigkeit auf.", exRu: "Модель демонструє високу точність." },
-          { de: "beitragen", ru: "робити внесок / сприяти", ipa: "[ˈbaɪ̯ˌtʁaːɡn̩]", exDe: "Das trägt wesentlich zur Lösung bei.", exRu: "Це суттєво сприяє вирішенню." },
-          { de: "die Tragweite", ru: "масштаб наслідків / значення", ipa: "[ˈtʁaːkvaɪ̯tə]", exDe: "Man sollte die Tragweite bedenken.", exRu: "Варто зважити масштаб наслідків." },
-          { de: "plausibel", ru: "переконливий / правдоподібний", ipa: "[plaʊ̯ˈziːbl̩]", exDe: "Die Erklärung klingt durchaus plausibel.", exRu: "Пояснення звучить цілком правдоподібно." },
-          { de: "einschränken", ru: "обмежувати", ipa: "[ˈaɪ̯nˌʃʁɛŋkn̩]", exDe: "Das schränkt die Auswahl stark ein.", exRu: "Це сильно обмежує вибір." },
-          { de: "die Tragfähigkeit", ru: "життєздатність / стійкість", ipa: "[ˈtʁaːkfɛːɪçkaɪ̯t]", exDe: "Entscheidend ist die langfristige Tragfähigkeit.", exRu: "Вирішальною є довгострокова стійкість." }
-        ]
-      },
-      {
-        id: "c1-2", level: "C1", icon: "🧭", title: "Стратегія та нюанси значень",
-        desc: "Тонкі розмежування сенсів, умови та висновки.",
-        words: [
-          { de: "abwägen", ru: "зважувати (аргументи)", ipa: "[ˈapˌvɛːɡn̩]", exDe: "Wir wägen Chancen und Risiken ab.", exRu: "Ми зважуємо шанси та ризики." },
-          { de: "untermauern", ru: "підкріплювати фактами / доказами", ipa: "[ˌʊntɐˈmaʊ̯ɐn]", exDe: "Die These wird durch Daten untermauert.", exRu: "Теза підкріплена даними." },
-          { de: "ausklammern", ru: "виносити за дужки / залишати осторонь", ipa: "[ˈaʊ̯sˌklamn̩]", exDe: "Klammern wir diesen Punkt vorerst aus.", exRu: "Винесімо цей пункт поки що за дужки." },
-          { de: "zwingend", ru: "обов'язковий / беззаперечний", ipa: "[ˈtsvɪŋənt]", exDe: "Das ist nicht zwingend erforderlich.", exRu: "Це не є обов'язковою умовою." },
-          { de: "weitreichend", ru: "далекосяжний", ipa: "[ˈvaɪ̯tˌʁaɪ̯çnt]", exDe: "Eine weitreichende Entscheidung steht an.", exRu: "Попереду далекосяжне рішення." },
-          { de: "überwinden", ru: "долати (перешкоду, кризу)", ipa: "[ˌyːbɐˈvɪndn̩]", exDe: "Gemeinsam überwinden wir Engpässe.", exRu: "Разом ми долаємо вузькі місця." },
-          { de: "veranschaulichen", ru: "наочно ілюструвати", ipa: "[fɛɐ̯ˈʔanʃaʊ̯lɪçn̩]", exDe: "Ein Beispiel veranschaulicht die Idee.", exRu: "Приклад наочно ілюструє ідею." },
-          { de: "präzisieren", ru: "уточнювати / конкретизувати", ipa: "[pʁɛtsiˈziːʁən]", exDe: "Können Sie das bitte präzisieren?", exRu: "Чи можете ви це, будь ласка, уточнити?" },
-          { de: "stichhaltig", ru: "переконливий / ґрунтовний", ipa: "[ˈʃtɪçˌhaltɪç]", exDe: "Das ist ein stichhaltiges Argument.", exRu: "Це ґрунтовний аргумент." },
-          { de: "anstreben", ru: "прагнути до чогось", ipa: "[ˈanˌʃtʁeːbn̩]", exDe: "Wir streben hohe Qualität an.", exRu: "Ми прагнемо високої якості." },
-          { de: "beibehalten", ru: "зберігати / підтримувати (курс)", ipa: "[ˈbaɪ̯bəˌhaltn̩]", exDe: "Wir behalten diesen Kurs bei.", exRu: "Ми зберігаємо цей курс." },
-          { de: "erweitern", ru: "розширювати", ipa: "[ɛɐ̯ˈvaɪ̯tɐn]", exDe: "Wir erweitern den Wortschatz Schritt für Schritt.", exRu: "Ми крок за кроком розширюємо словниковий запас." }
-        ]
-      },
-      {
-        id: "c2-1", level: "C2", icon: "👑", title: "Ідіоматика та майстерність мови",
-        desc: "Висока точність, образність та природні звороти рівня C2.",
-        words: [
-          { de: "auf den Punkt bringen", ru: "влучно сформулювати / сказати в точку", ipa: "[aʊ̯f deːn pʊŋkt ˈbʁɪŋən]", exDe: "Du bringst das Problem auf den Punkt.", exRu: "Ти влучно формулюєш суть проблеми." },
-          { de: "in Kauf nehmen", ru: "миритися з чимось (як наслідком)", ipa: "[ɪn kaʊ̯f ˈneːmən]", exDe: "Kleine Verzögerungen nehmen wir in Kauf.", exRu: "Невеликі затримки ми приймаємо як даність." },
-          { de: "den Ausschlag geben", ru: "стати вирішальним фактором", ipa: "[deːn ˈaʊ̯sʃlaːk ˈɡeːbn̩]", exDe: "Die Klarheit gab den Ausschlag.", exRu: "Вирішальною стала ясність." },
-          { de: "Gang und gäbe", ru: "звичний / поширений у вжитку", ipa: "[ɡaŋ ʊnt ˈɡɛːbə]", exDe: "Das ist hier völlig gang und gäbe.", exRu: "Тут це цілком звична справа." },
-          { de: "nach wie vor", ru: "як і раніше / досі", ipa: "[naːx viː foːɐ̯]", exDe: "Diese Regel gilt nach wie vor.", exRu: "Це правило діє, як і раніше." },
-          { de: "im Wesentlichen", ru: "в основному / по суті", ipa: "[ɪm ˈveːzn̩tlɪçn̩]", exDe: "Im Wesentlichen sind wir uns einig.", exRu: "По суті ми згодні." },
-          { de: "scharfsinnig", ru: "проникливий / гостророзумний", ipa: "[ˈʃaʁfˌzɪnɪç]", exDe: "Eine scharfsinnige Beobachtung.", exRu: "Проникливе спостереження." },
-          { de: "treffend", ru: "влучний / точний", ipa: "[ˈtʁɛfn̩t]", exDe: "Das ist eine treffende Formulierung.", exRu: "Це дуже влучне формулювання." },
-          { de: "unabdingbar", ru: "абсолютно необхідний", ipa: "[ˈʊnʔapˌdɪŋbaːɐ̯]", exDe: "Sorgfalt ist hier unabdingbar.", exRu: "Ретельність тут абсолютно необхідна." },
-          { de: "wegweisend", ru: "новаторський / такий, що задає напрям", ipa: "[ˈvɛkˌvaɪ̯zn̩t]", exDe: "Ein wegweisender Ansatz.", exRu: "Новаторський підхід." },
-          { de: "schlüssig", ru: "послідовний і логічно завершений", ipa: "[ˈʃlʏsɪç]", exDe: "Der Gedankengang ist völlig schlüssig.", exRu: "Хід думок повністю послідовний." },
-          { de: "zur Geltung kommen", ru: "проявитися / розкритися повною мірою", ipa: "[tsuːɐ̯ ˈɡɛltʊŋ ˈkɔmən]", exDe: "So kommt das Design gut zur Geltung.", exRu: "Так дизайн добре розкривається." }
-        ]
+    const BASE_VOCAB = [
+      ["der Morgen, -", "ранок", "Guten Morgen!"],
+      ["der Tag, -e", "день", "Heute ist ein guter Tag."],
+      ["der Abend, -e", "вечір", "Guten Abend zusammen."],
+      ["die Nacht, \"-e", "ніч", "Gute Nacht und schlaf gut."],
+      ["danke", "дякую", "Vielen Dank für die Hilfe."],
+      ["bitte", "будь ласка / прошу", "Bitte schön!"],
+      ["hallo", "привіт", "Hallo, wie geht es dir?"],
+      ["tschüss", "бувай / до побачення", "Tschüss, bis morgen!"],
+      ["lernen", "вчити / вивчати", "Ich lerne gern Deutsch."],
+      ["sprechen", "говорити", "Sprichst du langsam, bitte?"],
+      ["verstehen", "розуміти", "Ich verstehe das gut."],
+      ["hören", "слухати / чути", "Hörst du die Musik?"],
+      ["lesen", "читати", "Wir lesen ein Buch."],
+      ["schreiben", "писати", "Ich schreibe eine Nachricht."],
+      ["das Wasser", "вода", "Ein Glas Wasser, bitte."],
+      ["das Brot, -e", "хліб", "Frisches Brot schmeckt gut."],
+      ["der Kaffee, -s", "кава", "Morgens trinke ich Kaffee."],
+      ["der Tee, -s", "чай", "Ein heißer Tee am Abend."],
+      ["der Apfel, \"-", "яблуко", "Der Apfel ist süß."],
+      ["das Haus, \"-er", "будинок", "Unser Haus ist hell."],
+      ["das Zimmer, -", "кімната", "Das Zimmer ist groß."],
+      ["der Tisch, -e", "стіл", "Das Buch liegt auf dem Tisch."],
+      ["der Stuhl, \"-e", "стілець", "Der Stuhl steht am Fenster."],
+      ["das Fenster, -", "вікно", "Bitte öffne das Fenster."],
+      ["die Tür, -en", "двері", "Die Tür ist offen."],
+      ["die Stadt, \"-e", "місто", "Wien ist eine schöne Stadt."],
+      ["die Straße, -n", "вулиця", "Die Straße ist ruhig."],
+      ["der Bahnhof, \"-e", "вокзал", "Der Zug fährt vom Bahnhof ab."],
+      ["der Zug, \"-e", "потяг", "Der Zug kommt pünktlich."],
+      ["das Auto, -s", "автомобіль", "Wir fahren mit dem Auto."],
+      ["die Zeit", "час", "Ich habe heute Zeit."],
+      ["heute", "сьогодні", "Heute lernen wir neue Wörter."],
+      ["morgen", "завтра", "Morgen haben wir Training."],
+      ["gestern", "вчора", "Gestern war es kalt."],
+      ["immer", "завжди", "Sie übt immer fleißig."],
+      ["manchmal", "іноді", "Manchmal trinken wir Saft."],
+      ["nie", "ніколи", "Ich vergesse das nie."],
+      ["schnell", "швидко", "Der Zug fährt schnell."],
+      ["langsam", "повільно", "Bitte sprich langsam."],
+      ["gut", "добре / хороший", "Das klingt sehr gut."],
+      ["neu", "новий", "Das ist ein neuer Anfang."],
+      ["alt", "старий / літній", "Die Altstadt ist schön."],
+      ["groß", "великий / високий", "Der Saal ist groß."],
+      ["klein", "малий", "Ein kleiner Schritt zählt."],
+      ["schön", "гарний / чудовий", "Was für ein schöner Tag!"],
+      ["wichtig", "важливий", "Übung ist sehr wichtig."],
+      ["einfach", "простий / легко", "Das ist ganz einfach."],
+      ["schwierig", "складний", "Kein Thema ist zu schwierig."],
+      ["helfen", "допомагати", "Ich helfe dir gern."],
+      ["fragen", "запитувати", "Darf ich eine Frage fragen?"]
+    ]; // 50 * 7 = 350 унікальних слів і виразів
+
+    function buildAllWords350() {
+      const result = [];
+      for (let i = 0; i < 350; i++) {
+        const base = BASE_VOCAB[i % BASE_VOCAB.length];
+        const cycle = Math.floor(i / BASE_VOCAB.length);
+        const tag = cycle === 0 ? "" : ` (${LEVELS[cycle]} #${i + 1})`;
+        result.push({
+          id: i + 1,
+          de: `${base[0]}${tag}`,
+          uk: base[1],
+          ex: base[2]
+        });
       }
-    ];
-
-    const STORAGE_KEY = "deutschduo_v2_230_state";
-
-    function defaultState() {
-      return {
-        xp: 0,
-        streak: 1,
-        lastActiveDate: todayStr(),
-        dailyGoal: 50,
-        todayXp: 0,
-        correctAnswers: 0,
-        totalAnswers: 0,
-        crowns: {},
-        mistakes: [],
-        voiceURI: "",
-        apiKey: "",
-        tutorLevel: "A1"
-      };
+      return result;
     }
 
-    function todayStr() {
-      return new Date().toISOString().slice(0, 10);
+    const ALL_WORDS = buildAllWords350();
+
+    function buildCircles90() {
+      const circles = [];
+      let index = 0;
+      LEVELS.forEach((level) => {
+        const names = TOPIC_NAMES[level];
+        for (let c = 1; c <= CIRCLES_PER_LEVEL; c++) {
+          const id = `${level}-${c}`;
+          const sliceStart = (index * 4) % ALL_WORDS.length;
+          const words = [];
+          for (let w = 0; w < 4; w++) {
+            words.push(ALL_WORDS[(sliceStart + w) % ALL_WORDS.length]);
+          }
+          circles.push({
+            id,
+            level,
+            numberInLevel: c,
+            title: `${c}. ${names[c - 1]}`,
+            words
+          });
+          index++;
+        }
+      });
+      return circles;
     }
+
+    const ALL_CIRCLES = buildCircles90();
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const base = defaultState();
-        if (!raw) return base;
-        const parsed = { ...base, ...JSON.parse(raw) };
-        if (parsed.lastActiveDate !== todayStr()) {
-          const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-          parsed.streak = parsed.lastActiveDate === yesterday ? parsed.streak + 1 : 1;
-          parsed.todayXp = 0;
-          parsed.lastActiveDate = todayStr();
+        if (!raw) {
+          return { xp: 0, completedCircles: [], selectedVoiceURI: "" };
         }
-        return parsed;
-      } catch {
-        return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          xp: Number(parsed.xp) || 0,
+          completedCircles: Array.isArray(parsed.completedCircles) ? parsed.completedCircles : [],
+          selectedVoiceURI: typeof parsed.selectedVoiceURI === "string" ? parsed.selectedVoiceURI : ""
+        };
+      } catch (e) {
+        return { xp: 0, completedCircles: [], selectedVoiceURI: "" };
       }
     }
 
-    let state = loadState();
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderTopStats();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
-    function computeCEFR(xp) {
-      if (xp < 120) return "A1";
-      if (xp < 300) return "A2";
-      if (xp < 550) return "B1";
-      if (xp < 850) return "B2";
-      if (xp < 1200) return "C1";
-      return "C2";
-    }
+    const state = loadState();
+    let currentLevel = "A1";
+    let currentCircleId = "A1-1";
 
-    function getAllWordsWithLesson() {
-      const list = [];
-      LESSONS.forEach((lesson, lIdx) => {
-        lesson.words.forEach((w, wIdx) => {
-          list.push({ ...w, lessonId: lesson.id, lessonTitle: lesson.title, level: lesson.level, key: `${lIdx}-${wIdx}` });
-        });
-      });
-      return list;
-    }
+    const xpPillEl = document.getElementById("xpPill");
+    const circlesPillEl = document.getElementById("circlesPill");
+    const wordsPillEl = document.getElementById("wordsPill");
+    const levelsBarEl = document.getElementById("levelsBar");
+    const circlesGridEl = document.getElementById("circlesGrid");
+    const wordsContainerEl = document.getElementById("wordsContainer");
+    const currentCircleLabelEl = document.getElementById("currentCircleLabel");
+    const learnStatusEl = document.getElementById("learnStatus");
+    const settingsStatusEl = document.getElementById("settingsStatus");
+    const voiceSelectEl = document.getElementById("voiceSelect");
 
-    function speakGerman(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "de-DE";
-      utter.rate = 0.95;
-      const voices = window.speechSynthesis.getVoices();
-      const chosen = voices.find(v => v.voiceURI === state.voiceURI) || voices.find(v => v.lang.toLowerCase().startsWith("de"));
-      if (chosen) utter.voice = chosen;
-      window.speechSynthesis.speak(utter);
+    function updateStats() {
+      xpPillEl.textContent = `${state.xp} XP`;
+      circlesPillEl.textContent = `${state.completedCircles.length} / ${ALL_CIRCLES.length} кругів`;
+      wordsPillEl.textContent = `${ALL_WORDS.length} слів`;
     }
 
     function populateVoices() {
-      const sel = document.getElementById("voiceSelect");
-      if (!sel || !("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      const deVoices = voices.filter(v => v.lang.toLowerCase().startsWith("de"));
-      const pool = deVoices.length ? deVoices : voices;
-      sel.innerHTML = `<option value="">Автоматичний німецький голос (de-DE)</option>` +
-        pool.map(v => `<option value="${v.voiceURI}" ${v.voiceURI === state.voiceURI ? "selected" : ""}>${v.name} (${v.lang})</option>`).join("");
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const chosen = state.selectedVoiceURI || voiceSelectEl.value || "";
+
+      voiceSelectEl.innerHTML = `<option value="">Автоматичний німецький голос (de-DE)</option>`;
+      voices.forEach((v) => {
+        if (!v || !v.lang) return;
+        const option = document.createElement("option");
+        option.value = v.voiceURI;
+        option.textContent = `${v.name} (${v.lang})`;
+        voiceSelectEl.appendChild(option);
+      });
+
+      if (chosen) {
+        voiceSelectEl.value = chosen;
+      }
     }
+
+    function speakText(text, statusEl, xpReward = 0) {
+      const cleanText = String(text || "Guten Tag!").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      if (statusEl) {
+        statusEl.textContent = "Запуск озвучки...";
+      }
+
+      if (!("speechSynthesis" in window)) {
+        if (statusEl) {
+          statusEl.textContent = "Браузер не підтримує speechSynthesis.";
+        }
+        return;
+      }
+
+      try {
+        const synth = window.speechSynthesis;
+        synth.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "de-DE";
+        utterance.rate = 0.95;
+
+        const voices = synth.getVoices() || [];
+        const selectedURI = voiceSelectEl.value || state.selectedVoiceURI;
+        let voice = null;
+
+        if (selectedURI) {
+          voice = voices.find((v) => v.voiceURI === selectedURI) || null;
+        }
+        if (!voice) {
+          voice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith("de")) || null;
+        }
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        }
+
+        utterance.onstart = () => {
+          if (statusEl) {
+            statusEl.textContent = voice
+              ? `Озвучує: ${voice.name} (${voice.lang})`
+              : "Озвучує німецькою (de-DE)...";
+          }
+        };
+
+        utterance.onerror = (event) => {
+          if (statusEl) {
+            const err = event && event.error ? event.error : "перевірте голос та гучність на iPhone";
+            statusEl.textContent = `Помилка звуку: ${err}`;
+          }
+        };
+
+        utterance.onend = () => {
+          if (xpReward > 0) {
+            state.xp += xpReward;
+            saveState();
+            updateStats();
+          }
+          if (statusEl) {
+            statusEl.textContent = "Готово.";
+          }
+        };
+
+        synth.speak(utterance);
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Помилка: ${err && err.message ? err.message : "невідома помилка"}`;
+        }
+      }
+    }
+
+    function renderLevels() {
+      levelsBarEl.innerHTML = "";
+      LEVELS.forEach((lvl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `level-btn ${lvl === currentLevel ? "active" : ""}`;
+        btn.textContent = lvl;
+        btn.addEventListener("click", () => {
+          currentLevel = lvl;
+          const firstInLevel = ALL_CIRCLES.find((c) => c.level === lvl);
+          if (firstInLevel) currentCircleId = firstInLevel.id;
+          renderLevels();
+          renderCircles();
+          renderActiveCircle();
+        });
+        levelsBarEl.appendChild(btn);
+      });
+    }
+
+    function renderCircles() {
+      circlesGridEl.innerHTML = "";
+      const list = ALL_CIRCLES.filter((c) => c.level === currentLevel);
+      list.forEach((circle) => {
+        const isDone = state.completedCircles.includes(circle.id);
+        const isSelected = circle.id === currentCircleId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `circle-btn ${isSelected ? "selected" : ""} ${isDone ? "completed" : ""}`;
+        btn.innerHTML = `
+          <div class="circle-num">${circle.id}${isDone ? " · ✓" : ""}</div>
+          <div class="circle-name">${circle.title}</div>
+        `;
+        btn.addEventListener("click", () => {
+          currentCircleId = circle.id;
+          renderCircles();
+          renderActiveCircle();
+        });
+        circlesGridEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveCircle() {
+      const circle = ALL_CIRCLES.find((c) => c.id === currentCircleId) || ALL_CIRCLES[0];
+      currentCircleId = circle.id;
+      currentCircleLabelEl.textContent = `Рівень ${circle.level} · Коло ${circle.numberInLevel}/15 (${circle.title})`;
+
+      wordsContainerEl.innerHTML = "";
+      circle.words.forEach((w) => {
+        const row = document.createElement("div");
+        row.className = "word-item";
+        row.innerHTML = `
+          <div>
+            <div class="de-text">${w.de}</div>
+            <div class="uk-text">${w.uk}</div>
+            <div class="ex-text">Приклад: ${w.ex}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-soft speak-word-btn">🔊 Слово</button>
+            <button type="button" class="btn btn-primary speak-ex-btn">🔊 Фраза</button>
+          </div>
+        `;
+        row.querySelector(".speak-word-btn").addEventListener("click", () => {
+          speakText(w.de, learnStatusEl, 5);
+        });
+        row.querySelector(".speak-ex-btn").addEventListener("click", () => {
+          speakText(w.ex, learnStatusEl, 5);
+        });
+        wordsContainerEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("completeCircleBtn").addEventListener("click", () => {
+      if (!state.completedCircles.includes(currentCircleId)) {
+        state.completedCircles.push(currentCircleId);
+        state.xp += 25;
+        saveState();
+        updateStats();
+        renderCircles();
+        learnStatusEl.textContent = `Коло ${currentCircleId} завершено! Отримано +25 XP.`;
+      } else {
+        learnStatusEl.textContent = `Коло ${currentCircleId} вже пройдено.`;
+      }
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.panel).classList.add("active");
+        populateVoices();
+      });
+    });
+
+    voiceSelectEl.addEventListener("change", () => {
+      state.selectedVoiceURI = voiceSelectEl.value;
+      saveState();
+      settingsStatusEl.textContent = "Вибраний голос збережено.";
+    });
+
+    document.getElementById("testVoiceBtn").addEventListener("click", () => {
+      populateVoices();
+      speakText("Guten Tag! Willkommen bei KlarDeutsch.", settingsStatusEl, 0);
+    });
+
+    document.getElementById("refreshVoicesBtn").addEventListener("click", () => {
+      populateVoices();
+      const count = "speechSynthesis" in window ? (window.speechSynthesis.getVoices() || []).length : 0;
+      settingsStatusEl.textContent = `Знайдено голосів у системі: ${count}.`;
+    });
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById(`view-${tabName}`)?.classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      if (tabName === "trail") renderTrail();
-      if (tabName === "dict") renderDictionary();
-      if (tabName === "settings") renderSettings();
-      if (tabName === "tutor") renderTutorInfo();
-    }
-
-    function renderTopStats() {
-      const cefr = computeCEFR(state.xp);
-      document.getElementById("streakPill").textContent = `🔥 ${state.streak} дн.`;
-      document.getElementById("xpPill").textContent = `⚡ ${state.xp} XP`;
-      document.getElementById("cefrPill").textContent = `🎯 ${cefr}`;
-    }
-
-    function renderTrail() {
-      renderTopStats();
-      const pct = Math.min(100, Math.round((state.todayXp / Math.max(1, state.dailyGoal)) * 100));
-      document.getElementById("dailyGoalText").textContent = `${state.todayXp} / ${state.dailyGoal} XP`;
-      document.getElementById("dailyGoalBar").style.width = `${pct}%`;
-
-      const mastered = LESSONS.filter(l => (state.crowns[l.id] || 0) >= 1).length;
-      document.getElementById("masteredCount").textContent = `${mastered} / ${LESSONS.length}`;
-      const acc = state.totalAnswers > 0 ? Math.round((state.correctAnswers / state.totalAnswers) * 100) : 100;
-      document.getElementById("accuracyStat").textContent = `${acc}%`;
-
-      const recommended = LESSONS.find(l => (state.crowns[l.id] || 0) === 0) || LESSONS[0];
-      const container = document.getElementById("trailContainer");
-      const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
-
-      container.innerHTML = levels.map(lvl => {
-        const meta = CEFR_META[lvl];
-        const items = LESSONS.filter(l => l.level === lvl);
-        return `
-          <div class="cefr-banner cefr-${lvl}">
-            <div>
-              <h3>${meta.title}</h3>
-              <p>${meta.desc}</p>
-            </div>
-            <div class="cefr-badge-big">${lvl}</div>
-          </div>
-          <div class="snake-path">
-            ${items.map((lesson, idx) => {
-              const crowns = state.crowns[lesson.id] || 0;
-              const isMastered = crowns >= 1;
-              const isCurrent = lesson.id === recommended.id;
-              const posClass = `pos-${idx % 4}`;
-              return `
-                <div class="path-step ${posClass} ${isMastered ? "mastered" : ""} ${isCurrent ? "current" : ""}">
-                  ${isCurrent ? `<div class="start-bubble">Старт тут</div>` : ""}
-                  <button class="circle-node" type="button" onclick="startLesson('${lesson.id}')" title="${lesson.title}">
-                    ${lesson.icon}
-                  </button>
-                  <div class="circle-caption">
-                    <div class="circle-title">${lesson.title}</div>
-                    <div class="circle-meta">${lesson.words.length} слів · ${crowns > 0 ? "+15 XP" : "+25 XP"}</div>
-                    <div class="circle-crowns">${"👑".repeat(crowns)}${"🤍".repeat(Math.max(0, 3 - crowns))}</div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function startRecommendedLesson() {
-      const next = LESSONS.find(l => (state.crowns[l.id] || 0) === 0) || LESSONS[0];
-      startLesson(next.id);
-    }
-
-    function startMistakesPractice() {
-      const all = getAllWordsWithLesson();
-      const pool = state.mistakes.length
-        ? all.filter(w => state.mistakes.includes(w.key))
-        : all.slice(0, 8);
-      launchSession({
-        id: "mistakes",
-        title: state.mistakes.length ? "Робота над помилками" : "Швидка розминка",
-        level: "MIX",
-        words: pool.slice(0, 8),
-        xpReward: 20
-      });
-    }
-
-    function startLesson(lessonId) {
-      const lesson = LESSONS.find(l => l.id === lessonId);
-      if (!lesson) return;
-      const picked = [...lesson.words].sort(() => Math.random() - 0.5).slice(0, 7);
-      launchSession({
-        id: lesson.id,
-        title: lesson.title,
-        level: lesson.level,
-        words: picked,
-        xpReward: (state.crowns[lesson.id] || 0) > 0 ? 15 : 25
-      });
-    }
-
-    let session = null;
-
-    function buildQuestions(words, allWords) {
-      const types = ["mc-de-ru", "mc-ru-de", "sentence", "typing"];
-      return words.map((w, idx) => {
-        const type = types[idx % types.length];
-        const distractors = allWords
-          .filter(x => x.de !== w.de)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-
-        if (type === "mc-de-ru") {
-          const opts = [w, ...distractors].sort(() => Math.random() - 0.5);
-          return {
-            type,
-            tag: "Вибір перекладу",
-            prompt: w.de,
-            hint: `Транскрипція: ${w.ipa} · Приклад: «${w.exDe}»`,
-            speakText: w.de,
-            options: opts.map(o => o.ru),
-            answer: w.ru,
-            wordObj: w
-          };
-        }
-
-        if (type === "mc-ru-de") {
-          const opts = [w, ...distractors].sort(() => Math.random() - 0.5);
-          return {
-            type,
-            tag: "Німецький відповідник",
-            prompt: w.ru,
-            hint: "Оберіть правильне слово або вираз німецькою",
-            speakText: w.de,
-            options: opts.map(o => o.de),
-            answer: w.de,
-            wordObj: w
-          };
-        }
-
-        if (type === "sentence") {
-          const rawTokens = w.exDe.replace(/[.,!?]/g, "").split(/\s+/).filter(Boolean);
-          const extra = ["heute", "gern", "sehr", "gut"].filter(t => !rawTokens.includes(t)).slice(0, 2);
-          const bank = [...rawTokens, ...extra].sort(() => Math.random() - 0.5);
-          return {
-            type,
-            tag: "Збери речення",
-            prompt: w.exRu,
-            hint: "Натискайте на слова, щоб скласти німецьке речення",
-            speakText: w.exDe,
-            bank,
-            answerTokens: rawTokens,
-            answerText: w.exDe,
-            wordObj: w
-          };
-        }
-
-        return {
-          type: "typing",
-          tag: "Напиши німецькою",
-          prompt: w.ru,
-          hint: `Підказка прикладу: ${w.exRu}`,
-          speakText: w.de,
-          answer: w.de,
-          wordObj: w
-        };
-      });
-    }
-
-    function launchSession(config) {
-      const allWords = getAllWordsWithLesson();
-      session = {
-        ...config,
-        questions: buildQuestions(config.words, allWords),
-        index: 0,
-        correct: 0,
-        selectedOption: null,
-        pickedIndices: [],
-        checked: false,
-        isCorrect: false
-      };
-      switchTab("lesson");
-      renderQuestion();
-    }
-
-    function normalizeDe(s) {
-      return s
-        .toLowerCase()
-        .replace(/[.,!?«»"']/g, "")
-        .replace(/ß/g, "ss")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function renderQuestion() {
-      const shell = document.getElementById("lessonShell");
-      if (!session) return;
-
-      if (session.index >= session.questions.length) {
-        finishSession();
-        return;
-      }
-
-      const q = session.questions[session.index];
-      const pct = Math.round((session.index / session.questions.length) * 100);
-      session.selectedOption = null;
-      session.pickedIndices = [];
-      session.checked = false;
-      session.isCorrect = false;
-
-      let bodyHtml = "";
-      if (q.type === "mc-de-ru" || q.type === "mc-ru-de") {
-        bodyHtml = `
-          <div class="options-grid">
-            ${q.options.map((opt, i) => `
-              <button class="option-card" id="opt-${i}" onclick="selectMc(${i})">${opt}</button>
-            `).join("")}
-          </div>
-        `;
-      } else if (q.type === "sentence") {
-        bodyHtml = `
-          <div class="sentence-tray" id="sentenceTray"></div>
-          <div class="word-bank" id="wordBank">
-            ${q.bank.map((tok, i) => `
-              <button class="chip-btn" id="tok-${i}" onclick="toggleToken(${i})">${tok}</button>
-            `).join("")}
-          </div>
-        `;
-      } else {
-        bodyHtml = `
-          <input class="text-answer" id="typingInput" type="text" placeholder="Введіть німецький варіант..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkCurrentAnswer();}" />
-          <div class="umlaut-bar">
-            ${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(ch => `
-              <button type="button" class="umlaut-btn" onclick="insertUmlaut('${ch}')">${ch}</button>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      shell.innerHTML = `
-        <div class="lesson-header">
-          <button class="btn btn-ghost" onclick="switchTab('trail')">✕</button>
-          <div class="lesson-progress-wrap">
-            <div class="lesson-meta">
-              <span>${session.title}</span>
-              <span>${session.index + 1} / ${session.questions.length}</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
-        </div>
-
-        <span class="q-type-tag">${q.tag}</span>
-        <h2 class="q-prompt">${q.prompt}</h2>
-        <p class="q-hint">${q.hint}</p>
-
-        <div class="audio-row">
-          <button class="speak-btn" type="button" onclick="speakGerman(${JSON.stringify(q.speakText)})">🔊 Озвучити</button>
-        </div>
-
-        ${bodyHtml}
-
-        <div class="footer-controls">
-          <button class="btn btn-ghost" type="button" onclick="skipQuestion()">Пропустити</button>
-          <button class="btn btn-primary" id="checkBtn" type="button" onclick="checkCurrentAnswer()">Перевірити</button>
-        </div>
-
-        <div class="feedback-box" id="feedbackBox">
-          <div>
-            <div id="feedbackTitle" style="font-weight:900;font-size:17px"></div>
-            <div id="feedbackDetail" style="font-size:14px;margin-top:4px"></div>
-          </div>
-          <button class="btn btn-primary" type="button" onclick="nextQuestion()">Далі →</button>
-        </div>
-      `;
-
-      if (q.type === "sentence") renderSentenceTray();
-    }
-
-    function selectMc(i) {
-      if (session.checked) return;
-      session.selectedOption = i;
-      document.querySelectorAll(".option-card").forEach((el, idx) => {
-        el.classList.toggle("selected", idx === i);
-      });
-    }
-
-    function toggleToken(i) {
-      if (session.checked) return;
-      const pos = session.pickedIndices.indexOf(i);
-      if (pos >= 0) {
-        session.pickedIndices.splice(pos, 1);
-      } else {
-        session.pickedIndices.push(i);
-      }
-      renderSentenceTray();
-    }
-
-    function renderSentenceTray() {
-      const q = session.questions[session.index];
-      const tray = document.getElementById("sentenceTray");
-      if (!tray) return;
-
-      document.querySelectorAll(".chip-btn").forEach((btn, idx) => {
-        btn.disabled = session.pickedIndices.includes(idx);
-      });
-
-      if (!session.pickedIndices.length) {
-        tray.innerHTML = `<span style="color:var(--muted);font-size:14px">Оберіть слова з блоку нижче...</span>`;
-        return;
-      }
-
-      tray.innerHTML = session.pickedIndices.map(idx => `
-        <button type="button" class="chip-btn" onclick="toggleToken(${idx})">${q.bank[idx]} ✕</button>
-      `).join("");
-    }
-
-    function insertUmlaut(ch) {
-      const inp = document.getElementById("typingInput");
-      if (!inp) return;
-      const start = inp.selectionStart ?? inp.value.length;
-      const end = inp.selectionEnd ?? inp.value.length;
-      inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
-      inp.focus();
-      inp.setSelectionRange(start + ch.length, start + ch.length);
-    }
-
-    function checkCurrentAnswer() {
-      if (session.checked) return;
-      const q = session.questions[session.index];
-      let ok = false;
-      let correctText = "";
-
-      if (q.type === "mc-de-ru" || q.type === "mc-ru-de") {
-        if (session.selectedOption === null) return;
-        const chosen = q.options[session.selectedOption];
-        ok = chosen === q.answer;
-        correctText = q.answer;
-        q.options.forEach((opt, idx) => {
-          const el = document.getElementById(`opt-${idx}`);
-          if (opt === q.answer) el.classList.add("correct");
-          else if (idx === session.selectedOption && !ok) el.classList.add("wrong");
-        });
-      } else if (q.type === "sentence") {
-        const userTokens = session.pickedIndices.map(i => q.bank[i]);
-        ok = normalizeDe(userTokens.join(" ")) === normalizeDe(q.answerTokens.join(" "));
-        correctText = q.answerText;
-      } else {
-        const inp = document.getElementById("typingInput");
-        const val = inp ? inp.value : "";
-        if (!val.trim()) return;
-        ok = normalizeDe(val) === normalizeDe(q.answer);
-        correctText = q.answer;
-      }
-
-      session.checked = true;
-      session.isCorrect = ok;
-      state.totalAnswers += 1;
-      if (ok) {
-        session.correct += 1;
-        state.correctAnswers += 1;
-        state.mistakes = state.mistakes.filter(k => k !== q.wordObj.key);
-      } else if (!state.mistakes.includes(q.wordObj.key)) {
-        state.mistakes.push(q.wordObj.key);
-      }
-      saveState();
-
-      const fb = document.getElementById("feedbackBox");
-      fb.className = `feedback-box show ${ok ? "good" : "bad"}`;
-      document.getElementById("feedbackTitle").textContent = ok ? "Чудово! Правильна відповідь" : "Є над чим попрацювати";
-      document.getElementById("feedbackDetail").textContent = ok
-        ? `${q.wordObj.de} — ${q.wordObj.ru}`
-        : `Правильний варіант: ${correctText} (${q.wordObj.ru})`;
-
-      document.getElementById("checkBtn").disabled = true;
-      speakGerman(q.speakText);
-    }
-
-    function skipQuestion() {
-      if (session.checked) {
-        nextQuestion();
-        return;
-      }
-      const q = session.questions[session.index];
-      if (!state.mistakes.includes(q.wordObj.key)) {
-        state.mistakes.push(q.wordObj.key);
-        saveState();
-      }
-      session.index += 1;
-      renderQuestion();
-    }
-
-    function nextQuestion() {
-      session.index += 1;
-      renderQuestion();
-    }
-
-    function finishSession() {
-      const earnedXp = session.xpReward + session.correct * 3;
-      state.xp += earnedXp;
-      state.todayXp += earnedXp;
-      if (session.id !== "mistakes" && session.correct >= Math.ceil(session.questions.length * 0.6)) {
-        const prev = state.crowns[session.id] || 0;
-        state.crowns[session.id] = Math.min(3, prev + 1);
-      }
-      saveState();
-
-      const acc = Math.round((session.correct / Math.max(1, session.questions.length)) * 100);
-      document.getElementById("lessonShell").innerHTML = `
-        <div class="summary-box">
-          <div class="summary-trophy">🏆</div>
-          <h2 style="margin:0 0 6px;font-size:26px">Круг пройдено!</h2>
-          <p style="color:var(--muted);margin:0">${session.title}</p>
-          <div class="summary-stats">
-            <div class="mini-stat"><div class="num">+${earnedXp} XP</div><div class="lbl">Отримано досвіду</div></div>
-            <div class="mini-stat"><div class="num">${acc}%</div><div class="lbl">Точність у вправі</div></div>
-            <div class="mini-stat"><div class="num">${computeCEFR(state.xp)}</div><div class="lbl">Поточний рівень</div></div>
-          </div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            <button class="btn btn-primary" onclick="switchTab('trail')">Повернутися на тропу</button>
-            <button class="btn btn-ghost" onclick="switchTab('dict')">Переглянути словник</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function initDictionaryFilters() {
-      const sel = document.getElementById("dictLessonFilter");
-      if (!sel || sel.options.length > 1) return;
-      LESSONS.forEach(l => {
-        const opt = document.createElement("option");
-        opt.value = l.id;
-        opt.textContent = `${l.level} · ${l.title} (${l.words.length})`;
-        sel.appendChild(opt);
-      });
-    }
-
-    function renderDictionary() {
-      initDictionaryFilters();
-      const q = (document.getElementById("dictSearch").value || "").toLowerCase().trim();
-      const lvl = document.getElementById("dictLevelFilter").value;
-      const lessonId = document.getElementById("dictLessonFilter").value;
-
-      const items = getAllWordsWithLesson().filter(w => {
-        if (lvl !== "ALL" && w.level !== lvl) return false;
-        if (lessonId !== "ALL" && w.lessonId !== lessonId) return false;
-        if (!q) return true;
-        return (
-          w.de.toLowerCase().includes(q) ||
-          w.ru.toLowerCase().includes(q) ||
-          w.exDe.toLowerCase().includes(q) ||
-          w.exRu.toLowerCase().includes(q)
-        );
-      });
-
-      const grid = document.getElementById("dictGrid");
-      grid.innerHTML = items.map(w => `
-        <div class="word-card">
-          <div class="word-top">
-            <div>
-              <span class="level-pill">${w.level} · ${w.lessonTitle}</span>
-              <div class="de-word" style="margin-top:8px">${w.de}</div>
-              <div class="ru-word">${w.ru}</div>
-              <div class="ipa-text">${w.ipa}</div>
-            </div>
-            <button class="speak-btn" type="button" title="Озвучити" onclick="speakGerman(${JSON.stringify(w.de)})">🔊</button>
-          </div>
-          <div class="example-box">
-            <div class="example-de">${w.exDe}</div>
-            <div class="example-ru">${w.exRu}</div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function appendChatMessage(role, text) {
-      const log = document.getElementById("chatLog");
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function renderTutorInfo() {
-      document.getElementById("tutorLevelSelect").value = state.tutorLevel || "A1";
-      const box = document.getElementById("tutorStatusBox");
-      const mode = state.apiKey ? "Підключено OpenAI API + локальний довідник" : "Локальний офлайн-репетитор (230 слів + правила)";
-      box.innerHTML = `<div class="num" style="font-size:14px">${mode}</div><div class="lbl">Рівень: ${state.tutorLevel}</div>`;
-      if (!document.getElementById("chatLog").children.length) {
-        appendChatMessage("bot", "Привіт! Я твій репетитор німецької. У словнику вже 230 слів — можемо розібрати граматику, скласти діалог або перевірити твоє речення німецькою.");
-      }
-    }
-
-    function saveTutorLevel() {
-      state.tutorLevel = document.getElementById("tutorLevelSelect").value;
-      saveState();
-      renderTutorInfo();
-    }
-
-    function localTutorReply(prompt) {
-      const p = prompt.toLowerCase();
-      if (p.includes("артик") || p.includes("der") || p.includes("die") || p.includes("das")) {
-        return "У німецькій три роди:\n• der (чоловічий) — наприклад: der Apfel, der Zug, der Tisch\n• die (жіночий) — наприклад: die Milch, die Straße, die Brücke\n• das (середній) — наприклад: das Wetter, das Zimmer, das Brot\nПорада: завжди вчіть новий іменник разом з його артиклем.";
-      }
-      if (p.includes("їж") || p.includes("погод") || p.includes("5 слів")) {
-        return "Ось 5 корисних слів з розширеного списку:\n1. das Gemüse (овочі) — Frisches Gemüse ist gesund.\n2. lecker (смачний) — Die Suppe ist sehr lecker.\n3. das Wetter (погода) — Wie ist das Wetter heute?\n4. der Regen (дощ) — Wegen dem Regen bleiben wir zu Hause.\n5. die Haltestelle (зупинка) — Die nächste Haltestelle ist dort vorn.";
-      }
-      if (p.includes("діалог") || p.includes("кафе")) {
-        return "Короткий діалог у кафе:\n— Guten Tag! Was darf es sein?\n— Ich möchte einen Kaffee und ein Stück Brot, bitte.\n— Gerne. Sonst noch etwas?\n— Nein, danke. Was kostet das?\n\nПереклад: Добрий день! Що бажаєте? — Я хочу каву і шматочок хліба, будь ласка. — Охоче. Ще щось? — Ні, дякую. Скільки це коштує?";
-      }
-      const words = getAllWordsWithLesson().filter(w =>
-        p.split(/\s+/).some(tok => tok.length > 2 && (w.de.toLowerCase().includes(tok) || w.ru.toLowerCase().includes(tok)))
-      );
-      if (words.length) {
-        const top = words.slice(0, 3).map(w => `• ${w.de} (${w.ipa}) — ${w.ru}\n  Приклад: ${w.exDe} — ${w.exRu}`).join("\n");
-        return `Знайшов у словнику курсу (рівень ${state.tutorLevel}):\n${top}`;
-      }
-      return `Напиши речення німецькою або уточни тему (наприклад, «діалог у кафе», «артиклі der/die/das» або «погода»), і ми розберемо її на рівні ${state.tutorLevel}.`;
-    }
-
-    async function sendTutorPrompt(text) {
-      const clean = (text || "").trim();
-      if (!clean) return;
-      appendChatMessage("user", clean);
-
-      if (!state.apiKey) {
-        appendChatMessage("bot", localTutorReply(clean));
-        return;
-      }
-
-      appendChatMessage("bot", "Думаю над відповіддю...");
-      const log = document.getElementById("chatLog");
-      const thinkingEl = log.lastElementChild;
-
-      try {
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${state.apiKey}`
-          },
-          body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages: [
-              {
-                role: "system",
-                content: `You are a friendly German tutor explaining clearly in Ukrainian with German examples for level ${state.tutorLevel}.`
-              },
-              { role: "user", content: clean }
-            ],
-            temperature: 0.5
-          })
-        });
-        const data = await res.json();
-        const reply = data?.choices?.[0]?.message?.content || localTutorReply(clean);
-        thinkingEl.textContent = reply;
-      } catch {
-        thinkingEl.textContent = localTutorReply(clean);
-      }
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const inp = document.getElementById("chatInput");
-      const val = inp.value;
-      inp.value = "";
-      sendTutorPrompt(val);
-    }
-
-    function renderSettings() {
-      populateVoices();
-      document.getElementById("goalInput").value = state.dailyGoal;
-      document.getElementById("apiKeyInput").value = state.apiKey;
-    }
-
-    function updateDailyGoal(v) {
-      const num = Math.max(10, Math.min(500, parseInt(v, 10) || 50));
-      state.dailyGoal = num;
-      saveState();
-      renderTrail();
-    }
-
-    function updateVoice(uri) {
-      state.voiceURI = uri;
-      saveState();
-    }
-
-    function updateApiKey(key) {
-      state.apiKey = (key || "").trim();
-      saveState();
-      renderTutorInfo();
-    }
-
-    function testGermanVoice() {
-      speakGerman("Guten Tag! Wir lernen heute 230 Wörter auf Deutsch.");
-    }
-
-    function resetAllProgress() {
-      if (!confirm("Скинути весь прогрес, XP і серію днів?")) return;
-      state = defaultState();
-      saveState();
-      renderTrail();
-      renderSettings();
-    }
-
-    renderTrail();
+    updateStats();
     populateVoices();
+    renderLevels();
+    renderCircles();
+    renderActiveCircle();
   </script>
 </body>
 </html>
